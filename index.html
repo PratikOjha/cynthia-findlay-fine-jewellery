@@ -115,11 +115,13 @@ body{
   margin:0;background:var(--c-shell);color:var(--c-ink);
   font-family:var(--ff-text);font-size:var(--fs-18);line-height:var(--lh-body);
   font-weight:300;letter-spacing:.005em;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  /* deliberately NOT -webkit-font-smoothing:antialiased — it strips weight
+     from light strokes, which a high-contrast Didone cannot afford */
+  overflow-x:hidden;
 }
 /* paper grain — atmosphere, not decoration for its own sake */
 body::after{
-  content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:.5;
+  content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:.26;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
   mix-blend-mode:multiply;
 }
@@ -134,8 +136,14 @@ ul,ol{list-style:none;padding:0;}
 /* ---------- shared primitives ---------- */
 .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter);}
 .section-y{padding-block:var(--section-y);}
-.display{font-family:var(--ff-display);font-weight:400;letter-spacing:var(--ls-display);line-height:var(--lh-head);text-wrap:balance;}
-.display em{font-style:italic;font-weight:400;}
+/* Bodoni Moda is a Didone — its opsz axis thins the hairlines as the size
+   grows. Left to itself, a 42px heading renders its thin strokes at roughly one
+   antialiased pixel and starts to shimmer. Pinning optical sizing keeps the
+   sturdier text-grade cut, and 500 restores the weight the hairlines lose. */
+.display{font-family:var(--ff-display);font-weight:500;
+  font-optical-sizing:none;
+  letter-spacing:var(--ls-display);line-height:var(--lh-head);text-wrap:balance;}
+.display em{font-style:italic;font-weight:500;}
 .eyebrow{
   font-size:var(--fs-11);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;
   font-weight:500;color:var(--ac,var(--c-accent-deep));
@@ -153,8 +161,12 @@ ul,ol{list-style:none;padding:0;}
   cursor:pointer;overflow:hidden;transition:background var(--dur) var(--ease),
     color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
 }
-.btn__label{position:relative;display:block;overflow:hidden;height:1.3em;}
-.btn__label span{display:block;transition:transform var(--dur) var(--ease);}
+/* The label clips its own overflow to run the up-text swap. Both the box and
+   the spans need an explicit line-height — inheriting the body's 1.62 made the
+   line box taller than the clip box and cropped the type. */
+.btn__label{position:relative;display:block;overflow:hidden;height:1.3em;line-height:1.3;}
+.btn__label span{display:block;line-height:1.3;white-space:nowrap;
+  transition:transform var(--dur) var(--ease);}
 .btn__label span:last-child{position:absolute;inset:0;transform:translateY(105%);}
 .btn:hover .btn__label span:first-child{transform:translateY(-105%);}
 .btn:hover .btn__label span:last-child{transform:translateY(0);}
@@ -403,15 +415,19 @@ ul,ol{list-style:none;padding:0;}
 /* ==========================================================================
    06 · SHOP BY ERA — drag scroller
    ========================================================================== */
+[data-ds-section="07"] .cats__head{display:flex;flex-wrap:wrap;align-items:flex-end;
+  justify-content:space-between;gap:var(--sp-16);margin-bottom:var(--sp-32);}
+[data-ds-section="07"] .cats__head h2{font-size:var(--fs-42);}
 [data-ds-section="06"] .era__head{display:flex;flex-wrap:wrap;align-items:flex-end;
   justify-content:space-between;gap:var(--sp-16);margin-bottom:var(--sp-32);}
 [data-ds-section="06"] .era__head h2{font-size:var(--fs-42);}
+/* Arrow-driven only. overflow-x:hidden blocks wheel, trackpad and swipe while
+   leaving scrollBy() fully operable, so the buttons are the single way through. */
 [data-ds-section="06"] .rail{
-  display:flex;gap:var(--sp-16);overflow-x:auto;scroll-behavior:smooth;cursor:grab;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:var(--sp-8);
+  display:flex;gap:var(--sp-16);overflow-x:hidden;scroll-behavior:smooth;
+  scrollbar-width:none;padding-bottom:var(--sp-8);
 }
 [data-ds-section="06"] .rail::-webkit-scrollbar{display:none;}
-[data-ds-section="06"] .rail.is-dragging{cursor:grabbing;scroll-behavior:auto;}
 [data-ds-section="06"] .era__card{flex:0 0 clamp(210px,24%,300px);}
 [data-ds-section="06"] .era__card .plate{aspect-ratio:3/4;border-radius:var(--radius-lg);}
 [data-ds-section="06"] .era__years{color:var(--c-brass);
@@ -430,10 +446,9 @@ ul,ol{list-style:none;padding:0;}
 /* ==========================================================================
    07 · CATEGORY SCROLLER
    ========================================================================== */
-[data-ds-section="07"] .cats{display:flex;gap:var(--sp-16);overflow-x:auto;scrollbar-width:none;
-  scroll-behavior:smooth;cursor:grab;-webkit-overflow-scrolling:touch;}
+[data-ds-section="07"] .cats{display:flex;gap:var(--sp-16);overflow-x:hidden;scrollbar-width:none;
+  scroll-behavior:smooth;}
 [data-ds-section="07"] .cats::-webkit-scrollbar{display:none;}
-[data-ds-section="07"] .cats.is-dragging{cursor:grabbing;scroll-behavior:auto;}
 [data-ds-section="07"] .cat{flex:0 0 20%;min-width:20%;text-align:center;}
 [data-ds-section="07"] .cat .plate{aspect-ratio:1;border-radius:50%;}
 [data-ds-section="07"] .cat h3{font-size:var(--fs-14);letter-spacing:.14em;text-transform:uppercase;
@@ -509,7 +524,7 @@ ul,ol{list-style:none;padding:0;}
   align-items:flex-end;gap:var(--sp-16);margin-bottom:var(--sp-32);}
 [data-ds-section="10"] .rec__head h2{font-size:var(--fs-42);}
 [data-ds-section="10"] .rec__nav{display:flex;gap:var(--sp-8);}
-[data-ds-section="10"] .rec__rail{display:flex;gap:var(--sp-20);overflow-x:auto;scroll-snap-type:x mandatory;
+[data-ds-section="10"] .rec__rail{display:flex;gap:var(--sp-20);overflow-x:hidden;scroll-snap-type:x mandatory;
   scrollbar-width:none;scroll-behavior:smooth;padding-bottom:var(--sp-8);}
 [data-ds-section="10"] .rec__rail::-webkit-scrollbar{display:none;}
 [data-ds-section="10"] .rec__item{flex:0 0 clamp(230px,25%,320px);scroll-snap-align:start;}
@@ -653,7 +668,11 @@ ul,ol{list-style:none;padding:0;}
 [data-ds-section="14"] .tm__head{display:flex;justify-content:space-between;align-items:flex-end;
   gap:var(--sp-16);flex-wrap:wrap;margin-bottom:var(--sp-32);}
 [data-ds-section="14"] .tm__head h2{font-size:var(--fs-42);}
-[data-ds-section="14"] .tm__viewport{overflow:hidden;}
+/* The cards lift 3px on hover. Without vertical room inside the clip box the
+   raised top edge — and its highlighted border — was cut off. Pad the box and
+   pull the padding back out again so layout is unchanged. */
+[data-ds-section="14"] .tm__viewport{overflow:hidden;
+  padding-block:var(--sp-8);margin-block:calc(var(--sp-8) * -1);}
 [data-ds-section="14"] .tm__track{display:flex;gap:var(--sp-20);transition:transform var(--dur-slow) var(--ease);}
 [data-ds-section="14"] .tm__card{
   flex:0 0 calc((100% - (var(--sp-20) * 2)) / 3);border:1px solid var(--bd);border-radius:var(--radius-lg);
@@ -742,14 +761,23 @@ ul,ol{list-style:none;padding:0;}
 [data-ds-section="16"] .locale__btn svg{transition:transform var(--dur) var(--ease);}
 [data-ds-section="16"] .locale__btn[aria-expanded="true"] svg{transform:rotate(180deg);}
 [data-ds-section="16"] .locale__pop{
-  position:absolute;bottom:calc(100% + 8px);right:0;min-width:180px;background:var(--c-shell);color:var(--c-ink);
+  /* width follows the longest option (max-content) so no row wraps; the cap
+     keeps it sane if a longer locale is ever added */
+  position:absolute;bottom:calc(100% + 8px);right:0;
+  min-width:100%;width:max-content;max-width:min(320px,calc(100vw - var(--gutter) * 2));
+  background:var(--c-shell);color:var(--c-ink);
   border:1px solid var(--c-line);border-radius:var(--radius-lg);padding:var(--sp-8);z-index:5;
   opacity:0;visibility:hidden;transform:translateY(8px);
   transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur);
 }
 [data-ds-section="16"] .locale__pop.is-open{opacity:1;visibility:visible;transform:none;}
+/* On narrow screens the locale sits near the left edge, so a right-anchored
+   popover overhangs the viewport. Flip the anchor below the fold-over width. */
+@media (max-width:560px){
+  [data-ds-section="16"] .locale__pop{right:auto;left:0;}
+}
 [data-ds-section="16"] .locale__pop button{display:block;width:100%;text-align:left;background:none;border:0;
-  padding:var(--sp-8) var(--sp-12);cursor:pointer;font-size:var(--fs-14);border-radius:var(--radius);
+  white-space:nowrap;padding:var(--sp-8) var(--sp-12);cursor:pointer;font-size:var(--fs-14);border-radius:var(--radius);
   transition:background var(--dur) var(--ease);}
 [data-ds-section="16"] .locale__pop button:hover{background:var(--c-shell-3);}
 @media (max-width:760px){
@@ -1052,7 +1080,7 @@ ul,ol{list-style:none;padding:0;}
       </div>
     </div>
 
-    <div class="rail" data-drag-rail data-reveal style="--i:2">
+    <div class="rail" data-rail data-reveal style="--i:2">
       <a class="era__card js-card" href="#collections">
         <div class="plate"><span class="era__years">1714 — 1837</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_Hematite_Intaglio_Ring_in_10kt_Yellow_Gold-cfa2602118-72021-1.800.jpg" alt="Vintage hematite intaglio ring, Roman soldier motif" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
         <div class="era__meta"><h3>Georgian</h3><span>Browse</span></div>
@@ -1102,8 +1130,17 @@ ul,ol{list-style:none;padding:0;}
      ========================================================================== -->
 <section data-ds-section="07" data-ds-name="Category Scroller" class="scheme-shell">
   <div class="container section-y">
-    <p class="eyebrow" style="text-align:center;margin-bottom:var(--sp-32)" data-reveal>Shop by category</p>
-    <div class="cats" data-drag-rail data-reveal style="--i:1">
+    <div class="cats__head">
+      <div data-reveal>
+        <p class="eyebrow">Browse the cabinet</p>
+        <h2 class="display">Shop by category</h2>
+      </div>
+      <div style="display:flex;gap:var(--sp-8)" data-reveal>
+        <button class="circle-btn" type="button" data-rail-prev aria-label="Previous categories"><svg width="20" height="20"><use href="#i-arrow-l"/></svg></button>
+        <button class="circle-btn" type="button" data-rail-next aria-label="Next categories"><svg width="20" height="20"><use href="#i-arrow-r"/></svg></button>
+      </div>
+    </div>
+    <div class="cats" data-rail data-reveal style="--i:1">
       <a class="cat js-card" href="#collections">
         <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_3.08ct_Moonstone_and_Diamond_Ring_in_Platinum-cfa2605269-86969-1.800.jpg" alt="Vintage moonstone and diamond ring in platinum" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
         <h3>Rings</h3><span>Engagement · cocktail · signet</span>
@@ -1918,51 +1955,32 @@ ul,ol{list-style:none;padding:0;}
     },{threshold:0}).observe(track);
   })();
 
-  /* ---------- 06 + 07 · drag-scroll rails ---------- */
-  (function initDragRails(){
-    var rails = document.querySelectorAll('[data-ds-section="06"] [data-drag-rail], [data-ds-section="07"] [data-drag-rail]');
-    if(!rails.length) return;
-    rails.forEach(function(rail){
-      var down = false, startX = 0, startLeft = 0, moved = 0;
-      rail.addEventListener('pointerdown', function(e){
-        if(e.pointerType === 'touch') return; /* let native inertia handle touch */
-        down = true; moved = 0;
-        startX = e.clientX; startLeft = rail.scrollLeft;
-        rail.classList.add('is-dragging');
-      });
-      window.addEventListener('pointermove', function(e){
-        if(!down) return;
-        var dx = e.clientX - startX;
-        moved = Math.abs(dx);
-        rail.scrollLeft = startLeft - dx * 1.6;
-      });
-      window.addEventListener('pointerup', function(){
-        if(!down) return;
-        down = false;
-        rail.classList.remove('is-dragging');
-      });
-      /* suppress the click that ends a drag */
-      rail.addEventListener('click', function(e){ if(moved > 8){ e.preventDefault(); moved = 0; } }, true);
-    });
-
-    /* section 06 arrow buttons */
-    var sec06 = document.querySelector('[data-ds-section="06"]');
-    if(sec06){
-      var rail = sec06.querySelector('[data-drag-rail]');
-      var prev = sec06.querySelector('[data-rail-prev]');
-      var next = sec06.querySelector('[data-rail-next]');
-      function step(dir){ rail.scrollBy({left: dir * Math.max(240, rail.clientWidth * 0.6), behavior: REDUCED ? 'auto' : 'smooth'}); }
+  /* ---------- 06 · 07 · 10 rails — arrow driven ---------- */
+  (function initRails(){
+    /* Arrow buttons for any rail. Scoped to the rail's own section, so a new
+       scroller only needs the two buttons in its markup to become operable. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rail]'), function(rail){
+      var scope = rail.closest('section');
+      if(!scope) return;
+      var prev = scope.querySelector('[data-rail-prev]');
+      var next = scope.querySelector('[data-rail-next]');
+      if(!prev && !next) return;
+      function step(dir){
+        rail.scrollBy({left: dir * Math.max(240, rail.clientWidth * 0.6),
+                       behavior: REDUCED ? 'auto' : 'smooth'});
+      }
       function sync(){
-        if(!prev || !next) return;
-        prev.disabled = rail.scrollLeft <= 2;
-        next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+        var atStart = rail.scrollLeft <= 2;
+        var atEnd   = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+        if(prev) prev.disabled = atStart;
+        if(next) next.disabled = atEnd;
       }
       if(prev) prev.addEventListener('click', function(){ step(-1); });
       if(next) next.addEventListener('click', function(){ step(1); });
       rail.addEventListener('scroll', sync, {passive:true});
       window.addEventListener('resize', sync);
       sync();
-    }
+    });
   })();
 
   /* ---------- 08 · tabs ---------- */
