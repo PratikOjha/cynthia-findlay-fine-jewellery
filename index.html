@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cynthia Findlay Fine Jewellery &amp; Antiques — Toronto, since 1978</title>
+<meta name="description" content="Vintage engagement rings, estate jewellery, sterling silver and fine antiques in Toronto. Established 1978. By appointment, Tuesday to Saturday.">
+
+<!--
+  ============================================================================
+  SOURCE NOTE — content and imagery pass
+  All photography, product names, prices, customer quotes, press credits and
+  contact details on this page were taken from the live site
+  (cynthiafindlay.com) and its product pages.
+
+  Images are hot-linked to the client's own CDN while this is a prototype:
+    products : /images/cache/0.01/<slug>.800.jpg   (CubeCart render cache)
+    editorial: /images/source/<path>.jpg
+  Before launch these should be pulled locally and served as AVIF/WebP with
+  width-based srcset — see BUILD NOTES at the foot of this file.
+
+  Corrected against the live site in this pass:
+    - founded 1978, and 48 years in business (the earlier draft had both wrong)
+    - hours Tue-Sat 11:00-17:00, by appointment only
+    - 284 King St W, Toronto M5V 1J2 - beside the Princess of Wales Theatre
+    - 416.260.9057 / 1.855.260.9057, prices in CAD
+    - prop rentals added as a service (a genuine differentiator, and absent
+      from the previous draft)
+  ============================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   00 · SYSTEM TOKENS — single source of truth. Every section reads from here.
+   ========================================================================== */
+:root{
+  /* colour roles — cool paper + navy ink, lapis accent from the house script, brass for metal */
+  --c-shell:#f3f5f9;
+  --c-ink:#0d1428;
+  --c-black:#05070f;
+  --c-char:#141d38;
+  --c-slate:#232e4e;
+  --c-mute:#5d6883;
+  --c-line:#d3d9e4;
+  --c-accent:#8ca8f0;        /* sapphire light — decorative / on dark */
+  --c-accent-deep:#1b2c8f;   /* lapis, from the house script — text-safe on paper (9.8:1) */
+  --c-brass:#c9a468;         /* the metal in the photography — hairlines & prices only */
+  --c-accent-mid:#2a44b8;
+
+  /* derived surfaces */
+  --c-shell-2:#eaeef5;
+  --c-shell-3:#dfe4ee;
+  --c-ink-soft:rgba(13,20,40,.66);
+  --c-on-dark-soft:rgba(238,242,250,.68);
+  --overlay-hero:0 0 0 / .34;
+
+  /* type families — display serif against neutral grotesque */
+  --ff-display:"Bodoni Moda", "Didot", Georgia, serif;
+  --ff-text:"Jost", "Helvetica Neue", Arial, sans-serif;
+
+  /* fluid type scale: 9 · 11 · 14 · 18 · 29 · 42 · 78 */
+  --fs-9:clamp(9px, .55vw + 7px, 10px);
+  --fs-11:clamp(10.5px, .6vw + 8.6px, 11.5px);
+  --fs-14:clamp(13px, .45vw + 11.6px, 14px);
+  --fs-18:clamp(15px, .6vw + 13px, 18px);
+  --fs-29:clamp(21px, 1.5vw + 15px, 29px);
+  --fs-42:clamp(28px, 2.6vw + 16px, 42px);
+  --fs-78:clamp(40px, 5.4vw + 12px, 78px);
+
+  --lh-tight:1.04;
+  --lh-head:1.14;
+  --lh-body:1.62;
+  --ls-eyebrow:.22em;
+  --ls-display:-.015em;
+
+  /* spacing rhythm — 1px base */
+  --sp-1:1px;  --sp-2:2px;  --sp-4:4px;  --sp-6:6px;  --sp-8:8px;
+  --sp-12:12px; --sp-16:16px; --sp-20:20px; --sp-24:24px; --sp-32:32px;
+  --sp-40:40px; --sp-48:48px; --sp-56:56px; --sp-64:64px; --sp-80:80px;
+  --sp-104:104px; --sp-140:140px; --sp-200:200px; --sp-280:280px;
+
+  --container:1320px;
+  --gutter:clamp(18px, 4vw, 56px);
+  --section-y:clamp(56px, 7vw, 104px);
+  --radius:2px;
+  --radius-lg:4px;
+  --radius-pill:999px;
+
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --dur-fast:180ms;
+  --dur:340ms;
+  --dur-slow:620ms;
+
+  /* live-measured layout offsets, written by JS */
+  --announcement-height:41px;
+  --header-height:76px;
+}
+
+/* colour schemes — the token-swap surface every section themes against */
+.scheme-shell{--fg:var(--c-ink);--fg-soft:var(--c-ink-soft);--bg:var(--c-shell);--bd:var(--c-line);--ac:var(--c-accent-deep);}
+.scheme-warm {--fg:var(--c-ink);--fg-soft:var(--c-ink-soft);--bg:var(--c-shell-2);--bd:#ded5c7;--ac:var(--c-accent-deep);}
+.scheme-ink  {--fg:var(--c-shell);--fg-soft:var(--c-on-dark-soft);--bg:var(--c-ink);--bd:rgba(250,247,242,.18);--ac:var(--c-accent);}
+.scheme-char {--fg:var(--c-shell);--fg-soft:var(--c-on-dark-soft);--bg:var(--c-char);--bd:rgba(250,247,242,.16);--ac:var(--c-accent);}
+.scheme-black{--fg:var(--c-shell);--fg-soft:var(--c-on-dark-soft);--bg:var(--c-black);--bd:rgba(250,247,242,.2);--ac:var(--c-accent);}
+[class*="scheme-"]{background:var(--bg);color:var(--fg);}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--c-shell);color:var(--c-ink);
+  font-family:var(--ff-text);font-size:var(--fs-18);line-height:var(--lh-body);
+  font-weight:300;letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* paper grain — atmosphere, not decoration for its own sake */
+body::after{
+  content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+img,svg,video{display:block;max-width:100%;}
+button,input,select,textarea{font:inherit;color:inherit;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4,h5,h6,p,figure,ul,ol{margin:0;}
+ul,ol{list-style:none;padding:0;}
+:focus-visible{outline:2px solid var(--c-accent-mid);outline-offset:3px;}
+::selection{background:var(--c-accent-mid);color:#fff;}
+
+/* ---------- shared primitives ---------- */
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter);}
+.section-y{padding-block:var(--section-y);}
+.display{font-family:var(--ff-display);font-weight:400;letter-spacing:var(--ls-display);line-height:var(--lh-head);text-wrap:balance;}
+.display em{font-style:italic;font-weight:400;}
+.eyebrow{
+  font-size:var(--fs-11);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;
+  font-weight:500;color:var(--ac,var(--c-accent-deep));
+}
+.lede{font-size:var(--fs-18);color:var(--fg-soft,var(--c-ink-soft));max-width:62ch;}
+.rule{height:1px;background:var(--bd,var(--c-line));border:0;margin:0;}
+
+/* button — label duplicated for the vertical up-text swap */
+.btn{
+  --btn-fg:var(--c-shell);--btn-bg:var(--c-ink);--btn-bd:var(--c-ink);
+  position:relative;display:inline-flex;align-items:center;gap:var(--sp-12);
+  padding:var(--sp-16) var(--sp-32);border:1px solid var(--btn-bd);
+  background:var(--btn-bg);color:var(--btn-fg);border-radius:var(--radius-pill);
+  font-size:var(--fs-11);letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+  cursor:pointer;overflow:hidden;transition:background var(--dur) var(--ease),
+    color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.btn__label{position:relative;display:block;overflow:hidden;height:1.3em;}
+.btn__label span{display:block;transition:transform var(--dur) var(--ease);}
+.btn__label span:last-child{position:absolute;inset:0;transform:translateY(105%);}
+.btn:hover .btn__label span:first-child{transform:translateY(-105%);}
+.btn:hover .btn__label span:last-child{transform:translateY(0);}
+.btn:hover{background:var(--c-accent-deep);border-color:var(--c-accent-deep);color:#fff;}
+.btn--ghost{--btn-bg:transparent;--btn-fg:var(--fg,var(--c-ink));--btn-bd:currentColor;}
+.btn--ghost:hover{background:var(--fg,var(--c-ink));color:var(--bg,var(--c-shell));border-color:var(--fg,var(--c-ink));}
+.btn--light{--btn-bg:var(--c-shell);--btn-fg:var(--c-ink);--btn-bd:var(--c-shell);}
+.btn[disabled]{opacity:.42;cursor:not-allowed;}
+
+.link-under{position:relative;display:inline-block;padding-bottom:2px;font-size:var(--fs-14);letter-spacing:.06em;}
+.link-under::after{
+  content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;
+  transform-origin:right;transform:scaleX(1);transition:transform var(--dur) var(--ease);
+}
+.link-under:hover::after{transform-origin:left;transform:scaleX(0);}
+
+.circle-btn{
+  display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:50%;
+  border:1px solid var(--bd,var(--c-line));background:transparent;color:inherit;cursor:pointer;
+  transition:background var(--dur) var(--ease),color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),opacity var(--dur) var(--ease);
+}
+.circle-btn:hover:not([disabled]){background:var(--fg,var(--c-ink));color:var(--bg,var(--c-shell));border-color:var(--fg,var(--c-ink));}
+.circle-btn[disabled]{opacity:.3;cursor:default;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* ---------- CSS/SVG media plates (stand-ins for real photography) ---------- */
+.plate{position:relative;overflow:hidden;background:var(--c-shell-3);isolation:isolate;}
+.plate__art{position:absolute;inset:0;transition:transform var(--dur-slow) var(--ease);}
+.plate:hover .plate__art,.js-card:hover .plate__art{transform:scale(1.055);}
+.plate__art::before{content:"";position:absolute;inset:0;background:var(--plate-bg,radial-gradient(120% 100% at 30% 20%,#efe7d9,#ddd2c0 55%,#c8bba6));}
+.plate__art svg{position:absolute;inset:0;width:100%;height:100%;}
+.plate__glint{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.55) 48%,transparent 58%);
+  transform:translateX(-120%);transition:transform 900ms var(--ease);
+}
+.js-card:hover .plate__glint,.plate:hover .plate__glint{transform:translateX(120%);}
+
+/* ---------- real photography inside the media plates ---------- */
+.plate__img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  /* visible by default. The fade is a CSS animation, never gated on JS —
+     if the script fails the photography must still be on the page. */
+  animation:img-in 520ms var(--ease) both;
+}
+@keyframes img-in{from{opacity:0}to{opacity:1}}
+/* The engraved mark is a loading/fallback state only. `--cut` photos are
+   multiplied into the plate, so their white areas go transparent — leaving the
+   SVG to ghost straight through the photograph. Retire it once a photo lands. */
+.plate__art.has-photo > svg{display:none;}
+/* studio-on-white product shots: drop the white card into the plate ground
+   so the object appears to sit directly on the paper */
+.plate__img--cut{
+  inset:7%;width:86%;height:86%;object-fit:contain;
+  mix-blend-mode:multiply;
+}
+.plate__art svg{z-index:0;}
+.plate__glint{z-index:2;}
+.card__badge,.era__years{color:var(--c-brass);z-index:3;}
+
+/* hero photography */
+.hero__photo{
+  animation:img-in 620ms var(--ease) both;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center;
+}
+.hero__scrim{position:absolute;inset:0;}
+
+@media (prefers-reduced-motion:reduce){
+  .plate__img,.hero__photo{animation:none;opacity:1;}
+}
+
+/* ---------- reveal-on-scroll ---------- */
+[data-reveal]{opacity:0;transform:translateY(18px);
+  transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);
+  transition-delay:calc(var(--i,0) * 70ms);}
+[data-reveal].is-in{opacity:1;transform:none;}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  [data-reveal]{opacity:1!important;transform:none!important;}
+}
+
+/* ==========================================================================
+   01 · ANNOUNCEMENT TICKER BAR
+   ========================================================================== */
+[data-ds-section="01"]{position:sticky;top:0;z-index:60;}
+[data-ds-section="01"] .ann{
+  min-height:41px;display:grid;place-items:center;padding:var(--sp-8) var(--gutter);
+  border-bottom:1px solid rgba(250,247,242,.12);
+}
+[data-ds-section="01"] .ann__list{position:relative;display:grid;width:100%;max-width:860px;text-align:center;}
+[data-ds-section="01"] .ann__item{
+  grid-area:1/1;font-size:var(--fs-11);letter-spacing:.14em;text-transform:uppercase;font-weight:400;
+  opacity:0;transform:translateY(-10px);pointer-events:none;
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+[data-ds-section="01"] .ann__item.is-selected{opacity:1;transform:none;pointer-events:auto;}
+[data-ds-section="01"] .ann__item a{border-bottom:1px solid rgba(140,168,240,.5);color:var(--c-accent);}
+
+/* ==========================================================================
+   02 · MEGA MENU / HEADER
+   ========================================================================== */
+[data-ds-section="02"]{position:sticky;top:var(--announcement-height);z-index:55;
+  transition:transform var(--dur) var(--ease);}
+[data-ds-section="02"].is-hidden{transform:translateY(calc(-100% - var(--announcement-height)));}
+[data-ds-section="02"] .hdr{
+  border-bottom:1px solid var(--bd);
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+[data-ds-section="02"] .hdr__bar{
+  min-height:76px;display:grid;align-items:center;gap:var(--sp-16);
+  grid-template-columns:1fr auto 1fr;grid-template-areas:"nav logo utils";
+}
+[data-ds-section="02"] .hdr__nav{grid-area:nav;display:flex;gap:clamp(12px,1.7vw,30px);align-items:center;}
+[data-ds-section="02"] .hdr__logo{grid-area:logo;text-align:center;}
+[data-ds-section="02"] .hdr__utils{grid-area:utils;display:flex;justify-content:flex-end;align-items:center;gap:var(--sp-20);}
+[data-ds-section="02"] .hdr__mark{
+  height:clamp(34px,3.6vw,52px);width:auto;
+  mix-blend-mode:multiply;               /* drops the PNG's white ground */
+}
+@supports not (mix-blend-mode:multiply){ [data-ds-section="02"] .hdr__mark{mix-blend-mode:normal;} }
+[data-ds-section="02"] .wordmark{
+  font-family:var(--ff-display);font-size:var(--fs-29);line-height:1;letter-spacing:.04em;
+  display:block;
+}
+[data-ds-section="02"] .wordmark small{
+  display:block;font-family:var(--ff-text);font-size:var(--fs-9);letter-spacing:.42em;
+  text-transform:uppercase;color:var(--ac);margin-top:var(--sp-6);
+}
+[data-ds-section="02"] .navlink{
+  position:relative;font-size:var(--fs-11);letter-spacing:.15em;text-transform:uppercase;
+  padding-block:var(--sp-8);background:none;border:0;cursor:pointer;white-space:nowrap;
+}
+[data-ds-section="02"] .navlink::after{
+  content:"";position:absolute;left:0;bottom:2px;width:100%;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:left;transition:transform var(--dur) var(--ease);
+}
+[data-ds-section="02"] .navlink:hover::after,
+[data-ds-section="02"] .navlink[aria-expanded="true"]::after{transform:scaleX(1);}
+[data-ds-section="02"] .icon-btn{background:none;border:0;cursor:pointer;padding:var(--sp-4);
+  display:inline-flex;transition:color var(--dur) var(--ease),transform var(--dur) var(--ease);}
+[data-ds-section="02"] .icon-btn:hover{color:var(--ac);transform:translateY(-1px);}
+[data-ds-section="02"] .hdr__mega{
+  position:absolute;left:0;right:0;top:100%;background:var(--c-shell);color:var(--c-ink);
+  border-bottom:1px solid var(--c-line);
+  opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur);
+}
+[data-ds-section="02"] .hdr__mega.is-open{opacity:1;visibility:visible;transform:none;}
+[data-ds-section="02"] .mega__grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-40);
+  padding-block:var(--sp-40);
+}
+[data-ds-section="02"] .mega__col h3{font-size:var(--fs-11);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--c-accent-deep);margin-bottom:var(--sp-16);}
+[data-ds-section="02"] .mega__col li+li{margin-top:var(--sp-8);}
+[data-ds-section="02"] .mega__col a{font-size:var(--fs-14);color:var(--c-slate);
+  transition:color var(--dur) var(--ease),padding-left var(--dur) var(--ease);}
+[data-ds-section="02"] .mega__col a:hover{color:var(--c-ink);padding-left:6px;}
+[data-ds-section="02"] .mega__promo{grid-column:span 1;}
+[data-ds-section="02"] .mega__promo .plate{aspect-ratio:4/3;border-radius:var(--radius-lg);}
+[data-ds-section="02"] .mega__promo p{font-size:var(--fs-14);margin-top:var(--sp-12);color:var(--c-slate);}
+[data-ds-section="02"] .burger{display:none;}
+[data-ds-section="02"] .mobile-nav{display:none;}
+@media (max-width:999px){
+  [data-ds-section="02"] .hdr__bar{grid-template-columns:auto 1fr auto;grid-template-areas:"burger logo utils";min-height:64px;}
+  [data-ds-section="02"] .hdr__nav{display:none;}
+  [data-ds-section="02"] .burger{grid-area:burger;display:inline-flex;background:none;border:0;cursor:pointer;padding:var(--sp-8);}
+  [data-ds-section="02"] .hdr__logo{text-align:left;}
+  [data-ds-section="02"] .mobile-nav{
+    display:block;position:fixed;inset:0;z-index:70;background:var(--c-ink);color:var(--c-shell);
+    padding:var(--sp-24) var(--gutter);transform:translateX(-100%);
+    transition:transform var(--dur-slow) var(--ease);overflow-y:auto;
+  }
+  [data-ds-section="02"] .mobile-nav.is-open{transform:none;}
+  [data-ds-section="02"] .mobile-nav a{display:block;font-family:var(--ff-display);font-size:var(--fs-29);
+    padding-block:var(--sp-12);border-bottom:1px solid rgba(250,247,242,.14);}
+  [data-ds-section="02"] .mobile-nav .mn__close{background:none;border:0;color:inherit;cursor:pointer;
+    font-size:var(--fs-11);letter-spacing:.2em;text-transform:uppercase;margin-bottom:var(--sp-24);}
+}
+
+/* ==========================================================================
+   03 · FULL-BLEED HERO SLIDESHOW
+   ========================================================================== */
+[data-ds-section="03"] .hero{position:relative;min-height:clamp(520px,72vh,703px);display:grid;isolation:isolate;}
+[data-ds-section="03"] .hero__slide{
+  grid-area:1/1;position:relative;display:grid;opacity:0;
+  transition:opacity 1100ms var(--ease);pointer-events:none;
+}
+[data-ds-section="03"] .hero__slide.is-selected{opacity:1;pointer-events:auto;}
+[data-ds-section="03"] .hero__art{position:absolute;inset:0;z-index:-2;}
+[data-ds-section="03"] .hero__art::after{content:"";position:absolute;inset:0;background:rgb(var(--overlay-hero));}
+[data-ds-section="03"] .hero__inner{
+  align-self:end;width:100%;max-width:var(--container);margin-inline:auto;
+  padding:var(--sp-48) var(--gutter) clamp(48px,7vw,80px);color:var(--c-shell);
+}
+[data-ds-section="03"] .hero__h{font-size:var(--fs-78);max-width:16ch;margin-block:var(--sp-16) var(--sp-20);
+  text-shadow:0 2px 26px rgba(0,0,0,.35);}
+[data-ds-section="03"] .hero__h em{color:var(--c-accent);}
+[data-ds-section="03"] .hero__p{max-width:46ch;color:rgba(250,247,242,.86);font-size:var(--fs-18);}
+[data-ds-section="03"] .hero__cta{display:flex;flex-wrap:wrap;gap:var(--sp-12);margin-top:var(--sp-32);}
+[data-ds-section="03"] .hero__cta .btn--ghost{--btn-fg:var(--c-shell);}
+[data-ds-section="03"] .hero__cta .btn--ghost:hover{background:var(--c-shell);color:var(--c-ink);}
+[data-ds-section="03"] .hero__dots{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:var(--sp-20);z-index:3;
+  display:flex;gap:var(--sp-8);
+}
+[data-ds-section="03"] .hero__dots button{
+  width:34px;height:2px;border:0;padding:0;cursor:pointer;background:rgba(250,247,242,.38);
+  transition:background var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+[data-ds-section="03"] .hero__dots button[aria-current="true"]{background:var(--c-accent);transform:scaleY(2);}
+[data-ds-section="03"] .hero__note{
+  position:absolute;right:var(--gutter);top:var(--sp-32);z-index:3;color:rgba(250,247,242,.7);
+  font-size:var(--fs-9);letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;
+}
+@media (max-width:760px){[data-ds-section="03"] .hero__note{display:none;}}
+
+/* ==========================================================================
+   04 · MARQUEE
+   ========================================================================== */
+[data-ds-section="04"] .mq{position:relative;overflow:hidden;padding-block:var(--sp-12);
+  border-block:1px solid var(--bd);}
+[data-ds-section="04"] .mq__track{display:flex;width:max-content;gap:var(--sp-48);
+  animation:mq-scroll 44s linear infinite;}
+[data-ds-section="04"] .mq:hover .mq__track{animation-play-state:paused;}
+[data-ds-section="04"] .mq__item{display:flex;align-items:center;gap:var(--sp-16);
+  font-family:var(--ff-display);font-size:var(--fs-29);white-space:nowrap;letter-spacing:.01em;}
+[data-ds-section="04"] .mq__item em{color:var(--ac);}
+[data-ds-section="04"] .mq__dot{width:6px;height:6px;border-radius:50%;background:var(--ac);opacity:.8;}
+@keyframes mq-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ==========================================================================
+   05 · CENTERED SECTION INTRO
+   ========================================================================== */
+[data-ds-section="05"] .intro{display:grid;justify-items:center;text-align:center;gap:var(--sp-16);}
+[data-ds-section="05"] .intro h2{font-size:var(--fs-42);max-width:20ch;}
+[data-ds-section="05"] .intro p{max-width:58ch;color:var(--fg-soft);}
+[data-ds-section="05"] .intro .rule{width:56px;background:var(--ac);}
+
+/* ==========================================================================
+   06 · SHOP BY ERA — drag scroller
+   ========================================================================== */
+[data-ds-section="06"] .era__head{display:flex;flex-wrap:wrap;align-items:flex-end;
+  justify-content:space-between;gap:var(--sp-16);margin-bottom:var(--sp-32);}
+[data-ds-section="06"] .era__head h2{font-size:var(--fs-42);}
+[data-ds-section="06"] .rail{
+  display:flex;gap:var(--sp-16);overflow-x:auto;scroll-behavior:smooth;cursor:grab;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:var(--sp-8);
+}
+[data-ds-section="06"] .rail::-webkit-scrollbar{display:none;}
+[data-ds-section="06"] .rail.is-dragging{cursor:grabbing;scroll-behavior:auto;}
+[data-ds-section="06"] .era__card{flex:0 0 clamp(210px,24%,300px);}
+[data-ds-section="06"] .era__card .plate{aspect-ratio:3/4;border-radius:var(--radius-lg);}
+[data-ds-section="06"] .era__years{color:var(--c-brass);
+  position:absolute;left:var(--sp-16);top:var(--sp-16);z-index:2;
+  font-size:var(--fs-9);letter-spacing:.24em;text-transform:uppercase;
+  background:rgba(20,18,16,.62);color:var(--c-shell);padding:var(--sp-6) var(--sp-12);
+  border-radius:var(--radius-pill);backdrop-filter:blur(4px);
+}
+[data-ds-section="06"] .era__meta{display:flex;justify-content:space-between;align-items:baseline;
+  gap:var(--sp-8);margin-top:var(--sp-12);}
+[data-ds-section="06"] .era__meta h3{font-family:var(--ff-display);font-size:var(--fs-18);}
+[data-ds-section="06"] .era__meta span{font-size:var(--fs-11);color:var(--fg-soft);letter-spacing:.1em;}
+[data-ds-section="06"] .era__note{font-size:var(--fs-14);color:var(--fg-soft);margin-top:var(--sp-4);}
+@media (max-width:700px){[data-ds-section="06"] .era__card{flex:0 0 62%;}}
+
+/* ==========================================================================
+   07 · CATEGORY SCROLLER
+   ========================================================================== */
+[data-ds-section="07"] .cats{display:flex;gap:var(--sp-16);overflow-x:auto;scrollbar-width:none;
+  scroll-behavior:smooth;cursor:grab;-webkit-overflow-scrolling:touch;}
+[data-ds-section="07"] .cats::-webkit-scrollbar{display:none;}
+[data-ds-section="07"] .cats.is-dragging{cursor:grabbing;scroll-behavior:auto;}
+[data-ds-section="07"] .cat{flex:0 0 20%;min-width:20%;text-align:center;}
+[data-ds-section="07"] .cat .plate{aspect-ratio:1;border-radius:50%;}
+[data-ds-section="07"] .cat h3{font-size:var(--fs-14);letter-spacing:.14em;text-transform:uppercase;
+  margin-top:var(--sp-16);transition:color var(--dur) var(--ease);}
+[data-ds-section="07"] .cat:hover h3{color:var(--ac);}
+[data-ds-section="07"] .cat span{display:block;font-size:var(--fs-11);color:var(--fg-soft);margin-top:var(--sp-4);}
+@media (max-width:900px){[data-ds-section="07"] .cat{flex:0 0 38%;min-width:38%;}}
+@media (max-width:560px){[data-ds-section="07"] .cat{flex:0 0 60%;min-width:60%;}}
+
+/* ==========================================================================
+   08 · FEATURED PIECES — tabs + product grid
+   ========================================================================== */
+[data-ds-section="08"] .tabs__head{display:grid;justify-items:center;text-align:center;gap:var(--sp-12);
+  margin-bottom:var(--sp-32);}
+[data-ds-section="08"] .tabs__head h2{font-size:var(--fs-42);}
+[data-ds-section="08"] .tablist{display:flex;gap:var(--sp-4);flex-wrap:wrap;justify-content:center;
+  border-bottom:1px solid var(--bd);margin-bottom:var(--sp-40);}
+[data-ds-section="08"] .tab{
+  background:none;border:0;padding:var(--sp-12) var(--sp-20);cursor:pointer;position:relative;
+  font-size:var(--fs-11);letter-spacing:.16em;text-transform:uppercase;color:var(--fg-soft);
+  transition:color var(--dur) var(--ease);
+}
+[data-ds-section="08"] .tab[aria-selected="true"]{color:var(--fg);}
+[data-ds-section="08"] .tab::after{content:"";position:absolute;left:var(--sp-12);right:var(--sp-12);
+  bottom:-1px;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:center;
+  transition:transform var(--dur) var(--ease);}
+[data-ds-section="08"] .tab[aria-selected="true"]::after{transform:scaleX(1);}
+[data-ds-section="08"] .grid{display:grid;gap:1px;background:var(--bd);
+  grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));border:1px solid var(--bd);}
+[data-ds-section="08"] [role="tabpanel"][hidden]{display:none;}
+.card{background:var(--bg,var(--c-shell));padding:var(--sp-16);display:flex;flex-direction:column;}
+.card .plate{aspect-ratio:1;border-radius:var(--radius);}
+.card__badge{position:absolute;left:var(--sp-12);top:var(--sp-12);z-index:2;font-size:var(--fs-9);
+  letter-spacing:.2em;text-transform:uppercase;background:var(--c-ink);color:var(--c-shell);
+  padding:4px var(--sp-8);border-radius:var(--radius-pill);}
+.card__title{font-family:var(--ff-display);font-size:var(--fs-18);margin-top:var(--sp-16);line-height:1.3;}
+.card__meta{font-size:var(--fs-11);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-soft);
+  margin-top:var(--sp-6);}
+.card__price{color:var(--c-brass);font-size:var(--fs-14);margin-top:var(--sp-12);letter-spacing:.04em;}
+.card__price s{color:var(--fg-soft);margin-right:var(--sp-8);}
+.card__swatches{display:flex;gap:var(--sp-6);margin-top:var(--sp-12);}
+.card__swatches i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);}
+.card:hover .card__swatches i{transform:scale(1.14);}
+.card__foot{margin-top:auto;padding-top:var(--sp-16);}
+.card__foot .link-under{color:var(--ac);}
+@media (max-width:1100px){[data-ds-section="08"] .grid{--cols:3;}}
+@media (max-width:820px){[data-ds-section="08"] .grid{--cols:2;}}
+@media (max-width:420px){[data-ds-section="08"] .grid{--cols:1;}}
+
+/* ==========================================================================
+   09 · SPLIT HERO — the house story
+   ========================================================================== */
+[data-ds-section="09"] .split{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,.5fr);min-height:clamp(460px,64vh,720px);}
+[data-ds-section="09"] .split__media{position:relative;overflow:hidden;}
+[data-ds-section="09"] .split__media .plate{position:absolute;inset:0;}
+[data-ds-section="09"] .split__body{display:grid;align-content:center;gap:var(--sp-20);
+  padding:clamp(40px,6vw,var(--sp-104)) clamp(24px,5vw,var(--sp-80));}
+[data-ds-section="09"] .split__body h2{font-size:var(--fs-42);max-width:16ch;}
+[data-ds-section="09"] .split__body h2 em{color:var(--ac);}
+[data-ds-section="09"] .stats{display:flex;flex-wrap:wrap;gap:var(--sp-32);margin-top:var(--sp-8);}
+[data-ds-section="09"] .stats div strong{display:block;font-family:var(--ff-display);font-size:var(--fs-42);line-height:1;}
+[data-ds-section="09"] .stats div span{font-size:var(--fs-11);letter-spacing:.18em;text-transform:uppercase;color:var(--fg-soft);}
+@media (max-width:900px){
+  [data-ds-section="09"] .split{grid-template-columns:1fr;}
+  [data-ds-section="09"] .split__media{min-height:56vw;}
+}
+
+/* ==========================================================================
+   10 · RECENTLY ACQUIRED — snap carousel
+   ========================================================================== */
+[data-ds-section="10"] .rec__head{display:flex;flex-wrap:wrap;justify-content:space-between;
+  align-items:flex-end;gap:var(--sp-16);margin-bottom:var(--sp-32);}
+[data-ds-section="10"] .rec__head h2{font-size:var(--fs-42);}
+[data-ds-section="10"] .rec__nav{display:flex;gap:var(--sp-8);}
+[data-ds-section="10"] .rec__rail{display:flex;gap:var(--sp-20);overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;scroll-behavior:smooth;padding-bottom:var(--sp-8);}
+[data-ds-section="10"] .rec__rail::-webkit-scrollbar{display:none;}
+[data-ds-section="10"] .rec__item{flex:0 0 clamp(230px,25%,320px);scroll-snap-align:start;}
+[data-ds-section="10"] .rec__item .plate{aspect-ratio:4/5;border-radius:var(--radius-lg);}
+@media (max-width:700px){[data-ds-section="10"] .rec__item{flex:0 0 74%;}}
+
+/* ==========================================================================
+   11 · SERVICES SPLIT
+   ========================================================================== */
+[data-ds-section="11"] .svc{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,.5fr);align-items:stretch;}
+[data-ds-section="11"] .svc__body{display:grid;align-content:center;gap:var(--sp-24);
+  padding:clamp(40px,6vw,var(--sp-104)) clamp(24px,5vw,var(--sp-80));}
+[data-ds-section="11"] .svc__body h2{font-size:var(--fs-42);max-width:16ch;}
+[data-ds-section="11"] .svc__list li{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-16);
+  padding-block:var(--sp-16);border-top:1px solid var(--bd);}
+[data-ds-section="11"] .svc__list li:last-child{border-bottom:1px solid var(--bd);}
+[data-ds-section="11"] .svc__list h3{font-family:var(--ff-display);font-size:var(--fs-18);}
+[data-ds-section="11"] .svc__list p{font-size:var(--fs-14);color:var(--fg-soft);margin-top:var(--sp-4);}
+[data-ds-section="11"] .svc__num{font-size:var(--fs-11);letter-spacing:.2em;color:var(--ac);padding-top:4px;}
+[data-ds-section="11"] .svc__media{position:relative;overflow:hidden;min-height:100%;}
+[data-ds-section="11"] .svc__media .plate{position:absolute;inset:0;}
+@media (max-width:900px){
+  [data-ds-section="11"] .svc{grid-template-columns:1fr;}
+  [data-ds-section="11"] .svc__media{order:-1;min-height:56vw;}
+}
+
+/* ==========================================================================
+   12 · STORIES / JOURNAL
+   ========================================================================== */
+[data-ds-section="12"] .st__head{display:grid;justify-items:center;text-align:center;gap:var(--sp-12);
+  margin-bottom:var(--sp-40);}
+[data-ds-section="12"] .st__head h2{font-size:var(--fs-42);max-width:22ch;}
+[data-ds-section="12"] .st__grid{display:grid;gap:var(--sp-32);grid-template-columns:repeat(3,minmax(0,1fr));}
+[data-ds-section="12"] .st__card{display:flex;flex-direction:column;}
+[data-ds-section="12"] .st__card .plate{aspect-ratio:16/11;border-radius:var(--radius-lg);}
+[data-ds-section="12"] .st__tag{font-size:var(--fs-9);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ac);margin-top:var(--sp-16);}
+[data-ds-section="12"] .st__card h3{font-family:var(--ff-display);font-size:var(--fs-29);
+  margin-top:var(--sp-8);line-height:1.2;}
+[data-ds-section="12"] .st__card p{font-size:var(--fs-14);color:var(--fg-soft);margin-top:var(--sp-12);}
+[data-ds-section="12"] .st__card footer{margin-top:auto;padding-top:var(--sp-16);
+  font-size:var(--fs-11);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-soft);}
+[data-ds-section="12"] .st__more{display:grid;justify-items:center;margin-top:var(--sp-48);}
+@media (max-width:900px){[data-ds-section="12"] .st__grid{grid-template-columns:1fr;}}
+
+/* ==========================================================================
+   13 · APPOINTMENT BOOKING — 3 steps
+   ========================================================================== */
+[data-ds-section="13"] .bk{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:clamp(24px,4vw,64px);}
+[data-ds-section="13"] .bk__aside h2{font-size:var(--fs-42);max-width:14ch;margin-block:var(--sp-16);}
+[data-ds-section="13"] .bk__aside p{color:var(--fg-soft);max-width:44ch;}
+[data-ds-section="13"] .bk__facts{margin-top:var(--sp-32);display:grid;gap:var(--sp-12);}
+[data-ds-section="13"] .bk__facts li{display:flex;gap:var(--sp-12);align-items:flex-start;font-size:var(--fs-14);color:var(--fg-soft);}
+[data-ds-section="13"] .bk__facts svg{flex:0 0 18px;color:var(--ac);margin-top:3px;}
+[data-ds-section="13"] .bk__panel{background:var(--c-shell);color:var(--c-ink);border:1px solid var(--c-line);
+  border-radius:var(--radius-lg);padding:clamp(20px,3vw,40px);}
+[data-ds-section="13"] .steps{display:flex;gap:var(--sp-8);margin-bottom:var(--sp-32);}
+[data-ds-section="13"] .steps li{flex:1;display:grid;gap:var(--sp-8);font-size:var(--fs-9);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--c-mute);}
+[data-ds-section="13"] .steps li b{display:block;height:2px;background:var(--c-line);
+  transition:background var(--dur) var(--ease);}
+[data-ds-section="13"] .steps li[data-state="active"],[data-ds-section="13"] .steps li[data-state="done"]{color:var(--c-ink);}
+[data-ds-section="13"] .steps li[data-state="active"] b,[data-ds-section="13"] .steps li[data-state="done"] b{background:var(--c-accent-deep);}
+[data-ds-section="13"] .bk__step{display:none;animation:bk-in var(--dur-slow) var(--ease);}
+[data-ds-section="13"] .bk__step.is-active{display:block;}
+@keyframes bk-in{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+[data-ds-section="13"] .fieldlabel{font-size:var(--fs-11);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-mute);display:block;margin-bottom:var(--sp-12);}
+[data-ds-section="13"] .daylist{display:flex;gap:var(--sp-8);overflow-x:auto;scrollbar-width:none;padding-bottom:var(--sp-8);}
+[data-ds-section="13"] .daylist::-webkit-scrollbar{display:none;}
+[data-ds-section="13"] .day{
+  flex:0 0 74px;display:grid;gap:2px;justify-items:center;padding:var(--sp-12) var(--sp-8);
+  border:1px solid var(--c-line);border-radius:var(--radius-lg);background:transparent;cursor:pointer;
+  transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+[data-ds-section="13"] .day small{font-size:var(--fs-9);letter-spacing:.16em;text-transform:uppercase;color:var(--c-mute);}
+[data-ds-section="13"] .day strong{font-family:var(--ff-display);font-size:var(--fs-29);line-height:1;}
+[data-ds-section="13"] .day span{font-size:var(--fs-9);letter-spacing:.14em;text-transform:uppercase;color:var(--c-mute);}
+[data-ds-section="13"] .day[aria-pressed="true"]{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-shell);}
+[data-ds-section="13"] .day[aria-pressed="true"] small,[data-ds-section="13"] .day[aria-pressed="true"] span{color:var(--c-accent);}
+[data-ds-section="13"] .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--sp-8);margin-top:var(--sp-24);}
+[data-ds-section="13"] .slot{padding:var(--sp-12);border:1px solid var(--c-line);border-radius:var(--radius-pill);
+  background:transparent;cursor:pointer;font-size:var(--fs-14);letter-spacing:.04em;
+  transition:all var(--dur) var(--ease);}
+[data-ds-section="13"] .slot:hover:not([disabled]){border-color:var(--c-ink);}
+[data-ds-section="13"] .slot[aria-pressed="true"]{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-shell);}
+[data-ds-section="13"] .slot[disabled]{opacity:.34;cursor:not-allowed;text-decoration:line-through;}
+[data-ds-section="13"] .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-16);}
+[data-ds-section="13"] .field{position:relative;}
+[data-ds-section="13"] .field--full{grid-column:1/-1;}
+[data-ds-section="13"] .field input,[data-ds-section="13"] .field textarea,[data-ds-section="13"] .field select{
+  width:100%;padding:var(--sp-24) var(--sp-16) var(--sp-8);border:1px solid var(--c-line);
+  border-radius:var(--radius-lg);background:#fff;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+  font-size:var(--fs-14);
+}
+[data-ds-section="13"] .field textarea{min-height:104px;resize:vertical;}
+[data-ds-section="13"] .field select{appearance:none;padding-top:var(--sp-24);}
+[data-ds-section="13"] .field label{
+  position:absolute;left:var(--sp-16);top:var(--sp-16);font-size:var(--fs-14);color:var(--c-mute);
+  pointer-events:none;transform-origin:left top;
+  transition:transform var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+[data-ds-section="13"] .field input:focus,[data-ds-section="13"] .field textarea:focus,[data-ds-section="13"] .field select:focus{
+  border-color:var(--c-accent-deep);box-shadow:0 0 0 3px rgba(201,164,104,.14);outline:none;}
+[data-ds-section="13"] .field input:focus+label,[data-ds-section="13"] .field textarea:focus+label,
+[data-ds-section="13"] .field select:focus+label,
+[data-ds-section="13"] .field input:not(:placeholder-shown)+label,
+[data-ds-section="13"] .field textarea:not(:placeholder-shown)+label,
+[data-ds-section="13"] .field select.has-value+label{
+  transform:translateY(-9px) scale(.72);color:var(--c-accent-deep);}
+[data-ds-section="13"] .chips{display:flex;flex-wrap:wrap;gap:var(--sp-8);}
+[data-ds-section="13"] .chip{padding:var(--sp-8) var(--sp-16);border:1px solid var(--c-line);border-radius:var(--radius-pill);
+  background:transparent;cursor:pointer;font-size:var(--fs-11);letter-spacing:.1em;text-transform:uppercase;
+  transition:all var(--dur) var(--ease);}
+[data-ds-section="13"] .chip[aria-pressed="true"]{background:var(--c-accent-deep);border-color:var(--c-accent-deep);color:#fff;}
+[data-ds-section="13"] .bk__actions{display:flex;justify-content:space-between;align-items:center;
+  gap:var(--sp-16);margin-top:var(--sp-32);flex-wrap:wrap;}
+[data-ds-section="13"] .bk__summary{font-size:var(--fs-14);color:var(--c-mute);}
+[data-ds-section="13"] .bk__summary b{color:var(--c-ink);font-weight:500;}
+[data-ds-section="13"] .err{color:#8c2f1d;font-size:var(--fs-11);letter-spacing:.06em;margin-top:var(--sp-8);min-height:1em;}
+[data-ds-section="13"] .success{text-align:center;display:grid;justify-items:center;gap:var(--sp-16);padding-block:var(--sp-24);}
+[data-ds-section="13"] .success .tick{width:72px;height:72px;border-radius:50%;border:1px solid var(--c-accent-deep);
+  display:grid;place-items:center;color:var(--c-accent-deep);}
+[data-ds-section="13"] .success .tick svg{animation:tick-draw 900ms var(--ease) both;}
+@keyframes tick-draw{from{stroke-dasharray:40;stroke-dashoffset:40;}to{stroke-dasharray:40;stroke-dashoffset:0;}}
+[data-ds-section="13"] .success h3{font-family:var(--ff-display);font-size:var(--fs-42);}
+[data-ds-section="13"] .recap{width:100%;max-width:420px;border:1px solid var(--c-line);border-radius:var(--radius-lg);
+  text-align:left;margin-top:var(--sp-8);}
+[data-ds-section="13"] .recap div{display:flex;justify-content:space-between;gap:var(--sp-16);
+  padding:var(--sp-12) var(--sp-16);font-size:var(--fs-14);}
+[data-ds-section="13"] .recap div+div{border-top:1px solid var(--c-line);}
+[data-ds-section="13"] .recap dt{color:var(--c-mute);}
+[data-ds-section="13"] .recap dd{margin:0;text-align:right;}
+@media (max-width:1000px){[data-ds-section="13"] .bk{grid-template-columns:1fr;}}
+@media (max-width:560px){[data-ds-section="13"] .formgrid{grid-template-columns:1fr;}}
+
+/* ==========================================================================
+   14 · TESTIMONIALS
+   ========================================================================== */
+[data-ds-section="14"] .tm{position:relative;}
+[data-ds-section="14"] .tm__head{display:flex;justify-content:space-between;align-items:flex-end;
+  gap:var(--sp-16);flex-wrap:wrap;margin-bottom:var(--sp-32);}
+[data-ds-section="14"] .tm__head h2{font-size:var(--fs-42);}
+[data-ds-section="14"] .tm__viewport{overflow:hidden;}
+[data-ds-section="14"] .tm__track{display:flex;gap:var(--sp-20);transition:transform var(--dur-slow) var(--ease);}
+[data-ds-section="14"] .tm__card{
+  flex:0 0 calc((100% - (var(--sp-20) * 2)) / 3);border:1px solid var(--bd);border-radius:var(--radius-lg);
+  padding:var(--sp-24);display:flex;flex-direction:column;gap:var(--sp-12);background:var(--bg);
+  transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+[data-ds-section="14"] .tm__card:hover{border-color:var(--ac);transform:translateY(-3px);}
+[data-ds-section="14"] .tm__stars{display:flex;gap:2px;color:var(--ac);}
+[data-ds-section="14"] .tm__quote{font-family:var(--ff-display);font-size:var(--fs-18);line-height:1.5;}
+[data-ds-section="14"] .tm__who{display:flex;align-items:center;gap:var(--sp-12);margin-top:auto;padding-top:var(--sp-12);}
+[data-ds-section="14"] .tm__avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--c-shell-3);color:var(--c-slate);font-size:var(--fs-14);flex:0 0 38px;}
+[data-ds-section="14"] .tm__who b{display:block;font-size:var(--fs-14);font-weight:500;}
+[data-ds-section="14"] .tm__who span{font-size:var(--fs-11);color:var(--fg-soft);letter-spacing:.08em;}
+@media (max-width:1000px){[data-ds-section="14"] .tm__card{flex:0 0 calc((100% - var(--sp-20)) / 2);}}
+@media (max-width:680px){[data-ds-section="14"] .tm__card{flex:0 0 100%;}}
+
+/* ==========================================================================
+   15 · NEWSLETTER
+   ========================================================================== */
+[data-ds-section="15"] .nl{display:grid;justify-items:center;text-align:center;gap:clamp(20px,3vw,40px);max-width:640px;margin-inline:auto;}
+[data-ds-section="15"] .nl__icon{color:var(--ac);width:clamp(28px,4vw,48px);}
+[data-ds-section="15"] .nl h2{font-size:var(--fs-42);}
+[data-ds-section="15"] .nl p{color:var(--fg-soft);max-width:52ch;}
+[data-ds-section="15"] .nl__form{display:flex;width:100%;max-width:480px;
+  border:1px solid var(--bd);border-radius:var(--radius-pill);overflow:hidden;background:transparent;
+  transition:border-color var(--dur) var(--ease);}
+[data-ds-section="15"] .nl__form:focus-within{border-color:var(--ac);}
+[data-ds-section="15"] .nl__field{position:relative;flex:1;}
+[data-ds-section="15"] .nl__field input{width:100%;height:100%;border:0;background:transparent;
+  padding:var(--sp-24) var(--sp-24) var(--sp-8);font-size:var(--fs-14);}
+[data-ds-section="15"] .nl__field input:focus{outline:none;}
+[data-ds-section="15"] .nl__field label{position:absolute;left:var(--sp-24);top:var(--sp-16);
+  font-size:var(--fs-14);color:var(--fg-soft);pointer-events:none;transform-origin:left top;
+  transition:transform var(--dur) var(--ease);}
+[data-ds-section="15"] .nl__field input:focus+label,
+[data-ds-section="15"] .nl__field input:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.72);}
+[data-ds-section="15"] .nl__submit{border:0;background:var(--fg);color:var(--bg);padding-inline:var(--sp-24);
+  cursor:pointer;display:inline-flex;align-items:center;gap:var(--sp-8);font-size:var(--fs-11);
+  letter-spacing:.16em;text-transform:uppercase;transition:background var(--dur) var(--ease);}
+[data-ds-section="15"] .nl__submit svg{transition:transform var(--dur) var(--ease);}
+[data-ds-section="15"] .nl__submit:hover{background:var(--c-accent-deep);color:#fff;}
+[data-ds-section="15"] .nl__submit:hover svg{transform:translateX(4px);}
+[data-ds-section="15"] .nl__note{font-size:var(--fs-11);color:var(--fg-soft);letter-spacing:.06em;}
+[data-ds-section="15"] .nl__ok{font-size:var(--fs-14);color:var(--ac);min-height:1.2em;}
+
+/* ==========================================================================
+   16 · FOOTER
+   ========================================================================== */
+[data-ds-section="16"] .ft__top{display:flex;flex-wrap:wrap;gap:var(--sp-40);justify-content:space-between;}
+[data-ds-section="16"] .ft__brand{max-width:320px;display:grid;gap:var(--sp-16);align-content:start;}
+[data-ds-section="16"] .ft__brand .wordmark{font-family:var(--ff-display);font-size:var(--fs-29);letter-spacing:.04em;}
+[data-ds-section="16"] .ft__brand .wordmark small{display:block;font-family:var(--ff-text);font-size:var(--fs-9);
+  letter-spacing:.42em;text-transform:uppercase;color:var(--ac);margin-top:var(--sp-6);}
+[data-ds-section="16"] .ft__brand p{font-size:var(--fs-14);color:var(--fg-soft);}
+[data-ds-section="16"] .ft__contact li{display:flex;gap:var(--sp-12);align-items:flex-start;
+  font-size:var(--fs-14);color:var(--fg-soft);}
+[data-ds-section="16"] .ft__contact li+li{margin-top:var(--sp-8);}
+[data-ds-section="16"] .ft__contact svg{flex:0 0 18px;margin-top:3px;color:var(--ac);}
+[data-ds-section="16"] .ft__contact a:hover{color:var(--fg);}
+[data-ds-section="16"] .ft__cols{display:flex;flex-wrap:wrap;gap:var(--sp-48);}
+[data-ds-section="16"] .ft__col{min-width:160px;}
+[data-ds-section="16"] .ft__col h3{font-size:var(--fs-11);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ac);margin-bottom:var(--sp-16);}
+[data-ds-section="16"] .ft__col li+li{margin-top:var(--sp-8);}
+[data-ds-section="16"] .ft__col a{position:relative;font-size:var(--fs-14);color:var(--fg-soft);
+  transition:color var(--dur) var(--ease);}
+[data-ds-section="16"] .ft__col a:hover{color:var(--fg);}
+[data-ds-section="16"] details.ft__acc{display:none;border-bottom:1px solid var(--bd);}
+[data-ds-section="16"] details.ft__acc summary{list-style:none;cursor:pointer;padding-block:var(--sp-16);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:var(--fs-11);letter-spacing:.2em;text-transform:uppercase;}
+[data-ds-section="16"] details.ft__acc summary::-webkit-details-marker{display:none;}
+[data-ds-section="16"] details.ft__acc summary svg{transition:transform var(--dur) var(--ease);}
+[data-ds-section="16"] details.ft__acc[open] summary svg{transform:rotate(180deg);}
+[data-ds-section="16"] details.ft__acc ul{padding-bottom:var(--sp-16);}
+[data-ds-section="16"] .ft__bottom{display:flex;flex-wrap:wrap;gap:var(--sp-16);justify-content:space-between;
+  align-items:center;padding-top:var(--sp-24);}
+[data-ds-section="16"] .ft__legal{font-size:var(--fs-11);color:var(--fg-soft);letter-spacing:.06em;}
+[data-ds-section="16"] .ft__legal a{border-bottom:1px solid transparent;transition:border-color var(--dur) var(--ease);}
+[data-ds-section="16"] .ft__legal a:hover{border-color:currentColor;}
+[data-ds-section="16"] .locale{position:relative;}
+[data-ds-section="16"] .locale__btn{display:inline-flex;align-items:center;gap:var(--sp-8);background:none;
+  border:1px solid var(--bd);border-radius:var(--radius-pill);padding:var(--sp-8) var(--sp-16);cursor:pointer;
+  font-size:var(--fs-11);letter-spacing:.12em;text-transform:uppercase;transition:border-color var(--dur) var(--ease);}
+[data-ds-section="16"] .locale__btn svg{transition:transform var(--dur) var(--ease);}
+[data-ds-section="16"] .locale__btn[aria-expanded="true"] svg{transform:rotate(180deg);}
+[data-ds-section="16"] .locale__pop{
+  position:absolute;bottom:calc(100% + 8px);right:0;min-width:180px;background:var(--c-shell);color:var(--c-ink);
+  border:1px solid var(--c-line);border-radius:var(--radius-lg);padding:var(--sp-8);z-index:5;
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur);
+}
+[data-ds-section="16"] .locale__pop.is-open{opacity:1;visibility:visible;transform:none;}
+[data-ds-section="16"] .locale__pop button{display:block;width:100%;text-align:left;background:none;border:0;
+  padding:var(--sp-8) var(--sp-12);cursor:pointer;font-size:var(--fs-14);border-radius:var(--radius);
+  transition:background var(--dur) var(--ease);}
+[data-ds-section="16"] .locale__pop button:hover{background:var(--c-shell-3);}
+@media (max-width:760px){
+  [data-ds-section="16"] .ft__cols{display:none;}
+  [data-ds-section="16"] details.ft__acc{display:block;}
+  [data-ds-section="16"] .ft__top{flex-direction:column;gap:var(--sp-32);}
+}
+@media (min-width:750px){[data-ds-section="16"]{font-size:14px;}}
+</style>
+</head>
+<body>
+
+<!-- ============ shared SVG symbol library (stand-in product art) ============ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8ec"/><stop offset=".45" stop-color="#d9b89d"/>
+      <stop offset=".7" stop-color="#c9a468"/><stop offset="1" stop-color="#f0dcc4"/>
+    </linearGradient>
+    <linearGradient id="g-stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#dfe7ea"/>
+      <stop offset="1" stop-color="#a9b6bd"/>
+    </linearGradient>
+    <radialGradient id="g-halo"><stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <symbol id="i-ring" viewBox="0 0 200 200">
+    <circle cx="100" cy="120" r="46" fill="none" stroke="url(#g-metal)" stroke-width="9"/>
+    <path d="M100 44l17 18-17 20-17-20z" fill="url(#g-stone)" stroke="#c9a468" stroke-width="1.4"/>
+    <path d="M83 62h34M100 44v40" stroke="#c9a468" stroke-width="1" opacity=".7"/>
+    <circle cx="100" cy="63" r="34" fill="url(#g-halo)" opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-necklace" viewBox="0 0 200 200">
+    <path d="M42 46c0 52 26 84 58 84s58-32 58-84" fill="none" stroke="url(#g-metal)" stroke-width="5"/>
+    <circle cx="100" cy="146" r="22" fill="none" stroke="url(#g-metal)" stroke-width="4"/>
+    <path d="M100 132l13 14-13 16-13-16z" fill="url(#g-stone)"/>
+    <circle cx="70" cy="98" r="4" fill="url(#g-stone)"/><circle cx="130" cy="98" r="4" fill="url(#g-stone)"/>
+  </symbol>
+
+  <symbol id="i-earring" viewBox="0 0 200 200">
+    <g stroke="url(#g-metal)" stroke-width="5" fill="none">
+      <path d="M74 48v22M126 48v22"/><circle cx="74" cy="86" r="16"/><circle cx="126" cy="86" r="16"/>
+    </g>
+    <path d="M74 108l16 22-16 26-16-26z" fill="url(#g-stone)"/>
+    <path d="M126 108l16 22-16 26-16-26z" fill="url(#g-stone)"/>
+  </symbol>
+
+  <symbol id="i-brooch" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="52" fill="none" stroke="url(#g-metal)" stroke-width="6"/>
+    <circle cx="100" cy="100" r="30" fill="none" stroke="url(#g-metal)" stroke-width="3"/>
+    <g fill="url(#g-stone)">
+      <circle cx="100" cy="58" r="7"/><circle cx="142" cy="100" r="7"/>
+      <circle cx="100" cy="142" r="7"/><circle cx="58" cy="100" r="7"/>
+      <circle cx="100" cy="100" r="13"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-watch" viewBox="0 0 200 200">
+    <rect x="76" y="20" width="48" height="46" rx="10" fill="none" stroke="url(#g-metal)" stroke-width="5"/>
+    <rect x="76" y="134" width="48" height="46" rx="10" fill="none" stroke="url(#g-metal)" stroke-width="5"/>
+    <circle cx="100" cy="100" r="42" fill="none" stroke="url(#g-metal)" stroke-width="7"/>
+    <circle cx="100" cy="100" r="30" fill="url(#g-stone)" opacity=".55"/>
+    <path d="M100 100V78M100 100l16 10" stroke="#2e2a25" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-silver" viewBox="0 0 200 200">
+    <path d="M62 60h76l-9 66a30 30 0 0 1-58 0z" fill="url(#g-metal)" opacity=".85"/>
+    <path d="M56 60h88" stroke="url(#g-metal)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M100 126v40M84 166h32" stroke="url(#g-metal)" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-gem" viewBox="0 0 200 200">
+    <path d="M58 76h84l-42 66z" fill="url(#g-stone)"/>
+    <path d="M58 76l18-26h48l18 26" fill="none" stroke="url(#g-metal)" stroke-width="4"/>
+    <path d="M76 50l6 26-24 0M124 50l-6 26 24 0M82 76l18 66 18-66" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+  </symbol>
+
+  <symbol id="i-deco" viewBox="0 0 200 200">
+    <g fill="none" stroke="url(#g-metal)" stroke-width="3">
+      <path d="M100 24l58 76-58 76-58-76z"/><path d="M100 52l38 48-38 48-38-48z"/>
+      <path d="M20 100h160M100 24v152"/>
+    </g>
+    <circle cx="100" cy="100" r="14" fill="url(#g-stone)"/>
+  </symbol>
+
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M20 12H5m0 0 6-6m-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .8-5.2 4.9 1.4 7L12 17.9 5.8 21.3l1.4-7L2 9.4l7-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.6 20 6v6c0 4.7-3.3 8.2-8 9.4C7.3 20.2 4 16.7 4 12V6Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m8.6 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.8 20a7.3 7.3 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ==========================================================================
+     01 · ANNOUNCEMENT TICKER BAR
+     ========================================================================== -->
+<section data-ds-section="01" data-ds-name="Announcement Ticker Bar" class="scheme-ink" aria-label="Announcements">
+  <div class="ann">
+    <div class="ann__list" data-ann-carousel data-autoplay="4">
+      <p class="ann__item is-selected">We ship to the USA, across Canada and internationally</p>
+      <p class="ann__item">Open by appointment, Tuesday to Saturday — <a href="#booking">book a time</a></p>
+      <p class="ann__item">Prices in Canadian dollars — tax removed on orders shipped abroad</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     02 · MEGA MENU / HEADER
+     ========================================================================== -->
+<section data-ds-section="02" data-ds-name="Mega Menu" class="scheme-shell" data-hide-on-scroll>
+  <header class="hdr">
+    <div class="container hdr__bar" style="position:relative">
+      <button class="burger" type="button" aria-label="Open menu" data-menu-open>
+        <svg width="24" height="24"><use href="#i-menu"/></svg>
+      </button>
+
+      <nav class="hdr__nav" aria-label="Primary">
+        <button class="navlink" type="button" aria-expanded="false" aria-controls="mega-jewellery" data-mega-trigger>Jewellery</button>
+        <a class="navlink" href="#eras">Shop by Era</a>
+        <a class="navlink" href="#collections">Silver &amp; Objects</a>
+        <a class="navlink" href="#services">Services</a>
+        <a class="navlink" href="#stories">Journal</a>
+      </nav>
+
+      <a class="hdr__logo" href="#top">
+        <!-- the house script. The PNG ships on a hard white ground (no alpha),
+             so it is multiplied into the paper rather than boxed on top of it. -->
+        <img class="hdr__mark" src="https://www.cynthiafindlay.com/images/logos/Cynthia_Findlay_Fine_Jewellery_Antiques_Happy_Logo_2026.1.png"
+             width="1748" height="426" alt="Cynthia Findlay Fine Jewellery &amp; Antiques, Toronto — established 1978">
+      </a>
+
+      <div class="hdr__utils">
+        <a class="navlink" href="#booking" style="letter-spacing:.14em">Book a viewing</a>
+        <button class="icon-btn" type="button" aria-label="Search"><svg width="20" height="20"><use href="#i-search"/></svg></button>
+        <button class="icon-btn" type="button" aria-label="Account"><svg width="20" height="20"><use href="#i-user"/></svg></button>
+        <button class="icon-btn" type="button" aria-label="Cart, 0 items"><svg width="20" height="20"><use href="#i-bag"/></svg></button>
+      </div>
+
+      <div class="hdr__mega" id="mega-jewellery" role="dialog" aria-label="Jewellery menu" data-mega-panel>
+        <div class="container">
+          <div class="mega__grid">
+            <div class="mega__col">
+              <h3>By piece</h3>
+              <ul>
+                <li><a href="#collections">Engagement rings</a></li>
+                <li><a href="#collections">Cocktail &amp; dress rings</a></li>
+                <li><a href="#collections">Necklaces &amp; pendants</a></li>
+                <li><a href="#collections">Earrings</a></li>
+                <li><a href="#collections">Brooches</a></li>
+                <li><a href="#collections">Bracelets &amp; bangles</a></li>
+              </ul>
+            </div>
+            <div class="mega__col">
+              <h3>By era</h3>
+              <ul>
+                <li><a href="#eras">Georgian · 1714–1837</a></li>
+                <li><a href="#eras">Victorian · 1837–1901</a></li>
+                <li><a href="#eras">Art Nouveau · 1890–1910</a></li>
+                <li><a href="#eras">Edwardian · 1901–1915</a></li>
+                <li><a href="#eras">Art Deco · 1920–1935</a></li>
+                <li><a href="#eras">Retro &amp; Mid-Century</a></li>
+              </ul>
+            </div>
+            <div class="mega__col">
+              <h3>Also in store</h3>
+              <ul>
+                <li><a href="#collections">Sterling silver</a></li>
+                <li><a href="#collections">Vintage watches</a></li>
+                <li><a href="#collections">Fine porcelain &amp; china</a></li>
+                <li><a href="#collections">Objects of vertu</a></li>
+                <li><a href="#services">Appraisal services</a></li>
+                <li><a href="#services">We buy estates</a></li>
+              </ul>
+            </div>
+            <div class="mega__col mega__promo">
+              <a href="#booking" class="js-card" style="display:block">
+                <div class="plate">
+                  <div class="plate__art" style="--plate-bg:linear-gradient(150deg,#131b33,#24325f 60%,#c9a468)">
+                    <svg viewBox="0 0 200 200"><use href="#i-deco"/></svg>
+                  <img class="plate__img" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2025/Chic_by_Nicole_Toronto_Wedding_Planner_and_Designer_Cynthia_Findlay_Fine_Jewellery_Antiques_2.jpg" alt="Engagement ring styled by Chic by Nicole, Toronto" loading="lazy" decoding="async"></div>
+                  <div class="plate__glint"></div>
+                </div>
+                <p><strong>By appointment.</strong> Tuesday to Saturday, 11–5, at 284 King Street West — beside the Princess of Wales Theatre.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" data-mobile-nav aria-label="Mobile">
+    <button class="mn__close" type="button" data-menu-close>Close ✕</button>
+    <a href="#collections">Jewellery</a>
+    <a href="#eras">Shop by Era</a>
+    <a href="#collections">Silver &amp; Objects</a>
+    <a href="#services">Services</a>
+    <a href="#stories">Journal</a>
+    <a href="#booking">Book a viewing</a>
+  </nav>
+</section>
+
+<!-- ==========================================================================
+     03 · FULL-BLEED HERO SLIDESHOW
+     ========================================================================== -->
+<section data-ds-section="03" data-ds-name="Full-bleed Hero" id="top" class="scheme-ink" aria-label="Introduction">
+  <div class="hero" data-hero data-autoplay="6">
+    <p class="hero__note">Toronto · Since 1978</p>
+
+    <article class="hero__slide is-selected">
+      <div class="hero__art"><img class="hero__photo" src="https://www.cynthiafindlay.com/images/source/slides/Vintage_Antique_Pretty_Jewelry_Banner_1a.jpg" alt="Antique and vintage jewellery" fetchpriority="high" decoding="async"><div class="hero__scrim" style="background:linear-gradient(180deg,rgba(11,17,36,.30) 0%,rgba(11,17,36,.34) 38%,rgba(11,17,36,.82) 100%),linear-gradient(90deg,rgba(11,17,36,.72) 0%,rgba(11,17,36,.20) 58%,transparent 100%)"></div></div>
+      <div class="hero__inner">
+        <p class="eyebrow" style="color:var(--c-accent)">Antique &amp; estate jewellery</p>
+        <h1 class="display hero__h">Pieces that already had <em>a life</em> before yours</h1>
+        <p class="hero__p">Forty-eight years of hand-selecting antique, estate and vintage jewellery on King Street West. For most of what you see here, there is exactly one.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="#collections"><span class="btn__label"><span>Shop the collection</span><span aria-hidden="true">Shop the collection</span></span></a>
+          <a class="btn btn--ghost" href="#booking"><span class="btn__label"><span>Book a viewing</span><span aria-hidden="true">Book a viewing</span></span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hero__slide">
+      <div class="hero__art"><img class="hero__photo" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2024/Vintage_Diamond_Earrings_Bridal_Shoot.jpg" alt="Vintage diamond earrings, bridal shoot" loading="lazy" decoding="async"><div class="hero__scrim" style="background:linear-gradient(180deg,rgba(15,20,22,.28) 0%,rgba(11,17,36,.34) 38%,rgba(13,15,17,.84) 100%),linear-gradient(90deg,rgba(11,17,36,.72) 0%,rgba(11,17,36,.20) 58%,transparent 100%)"></div></div>
+      <div class="hero__inner">
+        <p class="eyebrow" style="color:var(--c-accent)">Engagement &amp; bridal</p>
+        <h1 class="display hero__h">A ring with <em>a hundred years</em> of practice</h1>
+        <p class="hero__p">Old European and old mine cuts set in platinum and 18kt — stones no modern factory reproduces. Sized and serviced in our own workshop before it leaves us.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="#collections"><span class="btn__label"><span>See engagement rings</span><span aria-hidden="true">See engagement rings</span></span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hero__slide">
+      <div class="hero__art"><img class="hero__photo" src="https://www.cynthiafindlay.com/images/source/slides/Antique_Decor_Banner.jpg" alt="Antique decorative arts" loading="lazy" decoding="async"><div class="hero__scrim" style="background:linear-gradient(180deg,rgba(11,17,36,.30) 0%,rgba(11,17,36,.34) 38%,rgba(18,15,12,.84) 100%),linear-gradient(90deg,rgba(11,17,36,.72) 0%,rgba(11,17,36,.20) 58%,transparent 100%)"></div></div>
+      <div class="hero__inner">
+        <p class="eyebrow" style="color:var(--c-accent)">Selling or settling an estate</p>
+        <h1 class="display hero__h">We buy, appraise and place <em>whole collections</em></h1>
+        <p class="hero__p">Confidential valuations for a single piece or a whole estate — jewellery, sterling silver, art glass and decorative arts. No obligation, and you leave with the paperwork.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="#services"><span class="btn__label"><span>Our services</span><span aria-hidden="true">Our services</span></span></a>
+          <a class="btn btn--ghost" href="#booking"><span class="btn__label"><span>Request a valuation</span><span aria-hidden="true">Request a valuation</span></span></a>
+        </div>
+      </div>
+    </article>
+
+    <div class="hero__dots" data-hero-dots role="tablist" aria-label="Slides"></div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     04 · MARQUEE
+     ========================================================================== -->
+<section data-ds-section="04" data-ds-name="Marquee" class="scheme-warm" aria-label="What we guarantee">
+  <div class="mq">
+    <div class="mq__track" data-mq>
+      <div class="mq__group" style="display:flex;gap:var(--sp-48)"><span class="mq__item">Est. <em>1978</em> in Toronto<i class="mq__dot"></i></span><span class="mq__item">Readers’ Choice — <em>Best Antique Store</em><i class="mq__dot"></i></span><span class="mq__item">Featured in <em>ELLE Canada</em><i class="mq__dot"></i></span><span class="mq__item">Ships worldwide, fully insured<i class="mq__dot"></i></span><span class="mq__item"><em>Layaway</em> plans available<i class="mq__dot"></i></span><span class="mq__item">Prop rentals for <em>film &amp; television</em><i class="mq__dot"></i></span><span class="mq__item">Priced in Canadian dollars<i class="mq__dot"></i></span></div>
+      <div class="mq__group" aria-hidden="true" style="display:flex;gap:var(--sp-48)"><span class="mq__item">Est. <em>1978</em> in Toronto<i class="mq__dot"></i></span><span class="mq__item">Readers’ Choice — <em>Best Antique Store</em><i class="mq__dot"></i></span><span class="mq__item">Featured in <em>ELLE Canada</em><i class="mq__dot"></i></span><span class="mq__item">Ships worldwide, fully insured<i class="mq__dot"></i></span><span class="mq__item"><em>Layaway</em> plans available<i class="mq__dot"></i></span><span class="mq__item">Prop rentals for <em>film &amp; television</em><i class="mq__dot"></i></span><span class="mq__item">Priced in Canadian dollars<i class="mq__dot"></i></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     05 · CENTERED SECTION INTRO
+     ========================================================================== -->
+<section data-ds-section="05" data-ds-name="Centered Section Intro" class="scheme-shell">
+  <div class="container section-y">
+    <div class="intro">
+      <p class="eyebrow" data-reveal>Explore our collections</p>
+      <h2 class="display" data-reveal style="--i:1">Shop by category, by era, or simply by what catches your eye</h2>
+      <hr class="rule" data-reveal style="--i:2">
+      <p data-reveal style="--i:3">Nothing here is reproduced. Every item is a single, dated object that passed through our workshop before it reached this page — and once it is gone, it is gone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     06 · SHOP BY ERA
+     ========================================================================== -->
+<section data-ds-section="06" data-ds-name="Shop by Era" id="eras" class="scheme-warm">
+  <div class="container section-y">
+    <div class="era__head">
+      <div data-reveal>
+        <p class="eyebrow">Three hundred years, eight moods</p>
+        <h2 class="display">Shop by era</h2>
+      </div>
+      <div style="display:flex;gap:var(--sp-8)" data-reveal style="--i:1">
+        <button class="circle-btn" type="button" data-rail-prev aria-label="Previous eras"><svg width="20" height="20"><use href="#i-arrow-l"/></svg></button>
+        <button class="circle-btn" type="button" data-rail-next aria-label="Next eras"><svg width="20" height="20"><use href="#i-arrow-r"/></svg></button>
+      </div>
+    </div>
+
+    <div class="rail" data-drag-rail data-reveal style="--i:2">
+      <a class="era__card js-card" href="#collections">
+        <div class="plate"><span class="era__years">1714 — 1837</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_Hematite_Intaglio_Ring_in_10kt_Yellow_Gold-cfa2602118-72021-1.800.jpg" alt="Vintage hematite intaglio ring, Roman soldier motif" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <div class="era__meta"><h3>Georgian</h3><span>Browse</span></div>
+        <p class="era__note">Closed-back settings, rose cuts, foiled stones — every one cut by hand.</p>
+      </a>
+      <a class="era__card js-card" href="#collections">
+        <div class="plate"><span class="era__years">1837 — 1901</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-brooch"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Antique_Swan_Micro_Mosaic_Brooch_in_18kt_Yellow_Gold-cfa2603175-75397-1c.800.jpg" alt="Antique swan micro mosaic brooch in 18kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <div class="era__meta"><h3>Victorian</h3><span>Browse</span></div>
+        <p class="era__note">Mourning jet, seed pearls, micro mosaics brought home from the Grand Tour.</p>
+      </a>
+      <a class="era__card js-card" href="#collections">
+        <div class="plate"><span class="era__years">1890 — 1910</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-gem"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Art_Nouveau_Burmantofts_Faience_Jardiniere___Stand-1.800.jpg" alt="Art Nouveau Burmantofts faience jardinière and stand" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <div class="era__meta"><h3>Art Nouveau</h3><span>Browse</span></div>
+        <p class="era__note">Plique-à-jour enamel, whiplash curves, opals and faience.</p>
+      </a>
+      <a class="era__card js-card" href="#collections">
+        <div class="plate"><span class="era__years">1901 — 1915</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-deco"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/Edwardian_.30ct_Sapphire_and_Diamond_Hinged_Bracelet_in_9kt_Yellow_Gold-168349-89244.800.jpg" alt="Edwardian sapphire and diamond hinged bracelet in 9kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <div class="era__meta"><h3>Edwardian</h3><span>Browse</span></div>
+        <p class="era__note">Platinum lace, millegrain edges, garland motifs, sapphire and diamond.</p>
+      </a>
+      <a class="era__card js-card" href="#collections">
+        <div class="plate"><span class="era__years">1920 — 1935</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-brooch"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Art_Deco_3.84ct_Ruby_Diamond_and_Pearl_Brooch_in_14kt_Yellow_Gold_and_Silver-cfa260489-69450-1.800.jpg" alt="Art Deco ruby, diamond and pearl brooch in 14kt gold and silver" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <div class="era__meta"><h3>Art Deco</h3><span>Browse</span></div>
+        <p class="era__note">Geometry, calibré-cut stones, platinum against onyx and ruby.</p>
+      </a>
+      <a class="era__card js-card" href="#collections">
+        <div class="plate"><span class="era__years">1935 — 1950</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Retro_2.01ct_Ruby_and_Diamond_Ring_in_18kt_Yellow_and_White_Gold-cfa260437-85557-1.800.jpg" alt="Retro ruby and diamond ring in 18kt yellow and white gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <div class="era__meta"><h3>Retro</h3><span>Browse</span></div>
+        <p class="era__note">Rose gold volume, big bold ribbons and scrolls, synthetic rubies.</p>
+      </a>
+      <a class="era__card js-card" href="#collections">
+        <div class="plate"><span class="era__years">1950 — 1975</span><div class="plate__art" style="--plate-bg:radial-gradient(80% 80% at 40% 30%,#dde6f0,#97a8c2 60%,#4b5875)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-gem"/></svg><img class="plate__img" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2024/Transjo_Hytta_Glass_Bowl_Anemone-1.800.jpg" alt="Transjö Hytta Anemone glass bowl" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <div class="era__meta"><h3>Mid-Century</h3><span>Browse</span></div>
+        <p class="era__note">Scandinavian glass, modernist silver, textured gold, signed designers.</p>
+      </a>
+      <a class="era__card js-card" href="#collections">
+        <div class="plate"><span class="era__years">1975 — today</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Modern_2.48ct_Diamond_Ring_in_18kt_White_and_Yellow_Gold-cfa251233-84091-1.800.jpg" alt="Modern 2.48ct diamond ring in 18kt white and yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <div class="era__meta"><h3>Modern</h3><span>Browse</span></div>
+        <p class="era__note">Contemporary settings and custom work, made in our own workshop.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     07 · CATEGORY SCROLLER
+     ========================================================================== -->
+<section data-ds-section="07" data-ds-name="Category Scroller" class="scheme-shell">
+  <div class="container section-y">
+    <p class="eyebrow" style="text-align:center;margin-bottom:var(--sp-32)" data-reveal>Shop by category</p>
+    <div class="cats" data-drag-rail data-reveal style="--i:1">
+      <a class="cat js-card" href="#collections">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_3.08ct_Moonstone_and_Diamond_Ring_in_Platinum-cfa2605269-86969-1.800.jpg" alt="Vintage moonstone and diamond ring in platinum" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3>Rings</h3><span>Engagement · cocktail · signet</span>
+      </a>
+      <a class="cat js-card" href="#collections">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-necklace"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Modern_Pearl_and_Diamond_Necklace_in_Platinum-cfa2605159-89352-1.800.jpg" alt="Modern black pearl and diamond necklace in platinum" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3>Necklaces</h3><span>Lavaliers · festoons · chains</span>
+      </a>
+      <a class="cat js-card" href="#collections">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-earring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Modern_.24ct_Diamond_Hoop_Earrings_in_Platinum-cfa2605165-70017-1.800.jpg" alt="Modern diamond hoop earrings in platinum" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3>Earrings</h3><span>Drops · studs · screw-backs</span>
+      </a>
+      <a class="cat js-card" href="#collections">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-brooch"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_.25ct_Diamond_and_Ruby_Dragonfly_Brooch_in_14kt_Yellow_Gold-169196-89320-1.800.jpg" alt="Vintage diamond and ruby dragonfly brooch" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3>Brooches</h3><span>Figural · bar · micro mosaic</span>
+      </a>
+      <a class="cat js-card" href="#collections">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-deco"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_.44ct_Diamond_Etruscan_Bangle_in_14kt_Yellow_Gold-cfa2604121-83355-1.800.jpg" alt="Vintage diamond Etruscan bangle in 14kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3>Bracelets</h3><span>Bangles · line · hinged</span>
+      </a>
+      <a class="cat js-card" href="#collections">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-necklace"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_Blue_Topaz_Pendant_in_18kt_White_and_Yellow_Gold-cfa2509164-87559-1.800.jpg" alt="Vintage blue topaz pendant in 18kt white and yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3>Pendants</h3><span>Lockets · lavaliers · crosses</span>
+      </a>
+      <a class="cat js-card" href="#collections">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-silver"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Birks_Sterling_Silver_London_Engraved_Pattern_Serving_Pieces-1.800.jpg" alt="Birks sterling silver London Engraved serving pieces" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3>Sterling silver</h3><span>Flatware · hollowware · vertu</span>
+      </a>
+      <a class="cat js-card" href="#collections">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(80% 80% at 36% 26%,#eceff5,#c3cbdb 58%,#9aa5bf)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-gem"/></svg><img class="plate__img" src="https://www.cynthiafindlay.com/images/source/0.0/Monumental_Murano_Campana_Shaped_Hand_Blown_Glass_Vase_a.jpg" alt="Monumental Murano campana hand-blown glass vase" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3>Art glass</h3><span>Murano · Lalique · Gallé</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     08 · FEATURED PIECES — tabs + grid
+     ========================================================================== -->
+<section data-ds-section="08" data-ds-name="Feature Cards" id="collections" class="scheme-warm">
+  <div class="container section-y">
+    <div class="tabs__head">
+      <p class="eyebrow" data-reveal>From the cabinet</p>
+      <h2 class="display" data-reveal style="--i:1">Currently in the shop</h2>
+      <p class="lede" style="text-align:center" data-reveal style="--i:2">A rotating selection from 284 King Street West. Every piece is photographed, weighed and described by us — and for most of them there is only one.</p>
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="Featured collections" data-tabs>
+      <button class="tab" role="tab" id="t-new" aria-controls="p-new" aria-selected="true">New arrivals</button>
+      <button class="tab" role="tab" id="t-bridal" aria-controls="p-bridal" aria-selected="false">Engagement</button>
+      <button class="tab" role="tab" id="t-signed" aria-controls="p-signed" aria-selected="false">Signed pieces</button>
+      <button class="tab" role="tab" id="t-silver" aria-controls="p-silver" aria-selected="false">Silver &amp; objects</button>
+    </div>
+
+    <div role="tabpanel" id="p-new" aria-labelledby="t-new">
+      <div class="grid">
+        <article class="card js-card" data-reveal>
+          <div class="plate"><span class="card__badge">Just in</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_3.08ct_Moonstone_and_Diamond_Ring_in_Platinum-cfa2605269-86969-1.800.jpg" alt="Vintage 3.08ct moonstone and diamond ring in platinum" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Vintage 3.08ct moonstone &amp; diamond cluster ring</h3>
+          <p class="card__meta">Platinum · 1.43ct diamonds · Size 5.5</p>
+          <p class="card__price">$7,600 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:1">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-necklace"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Modern_20.17ct_Blue_Topaz_Pearl_and_Diamond_Pendant_in_18kt_White_Gold-cfa260534-89278-1.800.jpg" alt="Modern 20.17ct blue topaz, pearl and diamond pendant in 18kt white gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Modern 20.17ct blue topaz, pearl &amp; diamond pendant</h3>
+          <p class="card__meta">18kt white gold</p>
+          <p class="card__price">$8,700 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:2">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-earring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Modern_.24ct_Diamond_Hoop_Earrings_in_Platinum-cfa2605165-70017-1.800.jpg" alt="Modern .24ct diamond hoop earrings in platinum" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Modern .24ct diamond huggie hoop earrings</h3>
+          <p class="card__meta">Platinum · Sits close to the lobe</p>
+          <p class="card__price">$4,000 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:3">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Antique_1.05ct_Diamond_Toi_et_Moi_Ring_in_Platinum_-cfa250840-89353-1.800.jpg" alt="Antique 1.05ct diamond toi et moi ring in platinum" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Antique 1.05ct old European cut toi et moi ring</h3>
+          <p class="card__meta">Platinum · Turn of the century</p>
+          <p class="card__price">$7,800 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:4">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-brooch"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Antique_Peridot_and_Seed_Pearl_Brooch_-cfa25_07_177-73668-1.800.jpg" alt="Antique .78ct peridot and seed pearl brooch in 14kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Antique .78ct peridot &amp; seed pearl brooch</h3>
+          <p class="card__meta">14kt yellow gold · August birthstone</p>
+          <p class="card__price">$1,900 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:5">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_Carved_Jade_Ring_in_10kt_Yellow_Gold-cfa2602246-88775-1.800.jpg" alt="Vintage carved jade ring in 10kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Vintage hand-carved jade ring</h3>
+          <p class="card__meta">10kt yellow gold</p>
+          <p class="card__price">$1,300 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:6">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-silver"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Antique_English_Cut_Crystal___Sterling_Silver_Claret_Jug__Birmingham_1917-1.800.jpg" alt="Antique cut crystal and sterling silver claret jug, Birmingham 1917" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Cut crystal &amp; sterling claret jug, Birmingham 1917</h3>
+          <p class="card__meta">Alexander Clark Company Ltd.</p>
+          <p class="card__price">$1,695 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:7">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-deco"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_.44ct_Diamond_Etruscan_Bangle_in_14kt_Yellow_Gold-cfa2604121-83355-1.800.jpg" alt="Vintage .44ct diamond Etruscan bangle in 14kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Vintage .44ct diamond Etruscan bangle</h3>
+          <p class="card__meta">14kt yellow gold · Etruscan revival</p>
+          <p class="card__price">$8,300 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="p-bridal" aria-labelledby="t-bridal" hidden>
+      <div class="grid">
+        <article class="card js-card" data-reveal>
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Antique_1.27ct_Old_European_Cut_Five_Stone_Diamond_Ring_in_18kt_Yellow_Gold-169186-88706-1.800.jpg" alt="Antique 1.27ct old European cut five-stone ring in 18kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Antique 1.27ct old European cut five-stone ring</h3>
+          <p class="card__meta">18kt yellow gold</p>
+          <p class="card__price">$6,000 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:1">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_2.09ct_Emerald_Cut_Diamond_Engagement_Ring_in_Platinum-167370-89152-1.800.jpg" alt="Vintage 2.09ct emerald cut diamond engagement ring in platinum" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Vintage 2.09ct emerald cut diamond engagement ring</h3>
+          <p class="card__meta">Platinum</p>
+          <p class="card__price">Ask about this piece</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:2">
+          <div class="plate"><span class="card__badge">Rare</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2025/Vintage_Pink_Sapphire_and_Diamond_Ring-h16961000-85945-1a.jpg" alt="Vintage 2.18ct pink padparadscha sapphire and diamond 18kt ring" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Vintage 2.18ct padparadscha sapphire &amp; diamond ring</h3>
+          <p class="card__meta">18kt white gold · Four marquise diamonds</p>
+          <p class="card__price">Ask about this piece</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:3">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Modern_Blue_Sapphire_and_Diamond_Band-168927-89279-1.800.jpg" alt="Modern .52ct sapphire and diamond band in 14kt white gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Modern .52ct sapphire &amp; princess-cut diamond band</h3>
+          <p class="card__meta">14kt white gold · Channel set</p>
+          <p class="card__price">$4,500 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="p-signed" aria-labelledby="t-signed" hidden>
+      <div class="grid">
+        <article class="card js-card" data-reveal>
+          <div class="plate"><span class="card__badge">Signed</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-brooch"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Antique_Swan_Micro_Mosaic_Brooch_in_18kt_Yellow_Gold-cfa2603175-75397-1c.800.jpg" alt="Antique swan micro mosaic brooch in 18kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Antique swan micro mosaic brooch</h3>
+          <p class="card__meta">18kt yellow gold · 11.1g · Grand Tour</p>
+          <p class="card__price">$6,200 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:1">
+          <div class="plate"><span class="card__badge">Lalique</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-gem"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Lalique_France_Roxane_Bordeaux_Glasses-1.800.jpg" alt="Lalique France Roxane bordeaux glasses" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Lalique France “Roxane” bordeaux glasses</h3>
+          <p class="card__meta">Designed by Marc Lalique</p>
+          <p class="card__price">$600 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:2">
+          <div class="plate"><span class="card__badge">Tiffany</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-silver"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2024/Tiffany___Co_Sterling_Silver_Jam_Pot-1.800.jpg" alt="Tiffany &amp; Co. sterling silver jam pot" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Tiffany &amp; Co. sterling silver jam pot</h3>
+          <p class="card__meta">Sterling · Signed</p>
+          <p class="card__price">Ask about this piece</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:3">
+          <div class="plate"><span class="card__badge">Hallmarked</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-silver"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Harrison_Brothers___Howson_Sterling_Silver_3_piece_Tea_Set__Sheffield_1945-1.800.jpg" alt="Harrison Brothers &amp; Howson sterling silver three-piece tea set, Sheffield 1945" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Harrison Brothers &amp; Howson sterling tea set</h3>
+          <p class="card__meta">Sheffield 1945 · Georgian style · 3 pieces</p>
+          <p class="card__price">Ask about this piece</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="p-silver" aria-labelledby="t-silver" hidden>
+      <div class="grid">
+        <article class="card js-card" data-reveal>
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-silver"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/English_Art_Deco_13pc_Sterling_Silver_Vanity_Set-1.800.jpg" alt="English Art Deco 13-piece sterling silver vanity set" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">English Art Deco 13-piece sterling vanity set</h3>
+          <p class="card__meta">Birmingham 1930/31 · Engine-turned</p>
+          <p class="card__price">$2,400 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:1">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-silver"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/William_Comyns___Sons_Scent_Bottle__London_1894__Made_for_Tiffany___Co.__Paris-1__2_.800.jpg" alt="William Comyns &amp; Sons scent bottle, London 1894, made for Tiffany &amp; Co. Paris" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">William Comyns scent bottle, London 1894</h3>
+          <p class="card__meta">Made for Tiffany &amp; Co., Paris</p>
+          <p class="card__price">$1,295 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:2">
+          <div class="plate"><span class="card__badge">Sparkle Sale</span><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-gem"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Art_Deco_PZH_Gouda_Jardiniere_Circa_1920s-1.800.jpg" alt="Art Deco PZH Gouda jardinière, circa 1920s" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Art Deco PZH Gouda jardinière, c.1920s</h3>
+          <p class="card__meta">Plateelbakkerij Zuid-Holland</p>
+          <p class="card__price"><s>$1,995</s>$1,495 CAD</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+        <article class="card js-card" data-reveal style="--i:3">
+          <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-gem"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/source/0.0/Moorcroft_Large_Shallow_Bowl__Leaf___Fruit_Pattern__Flambe__Glaze__Circa_1928-34_d_a.jpg" alt="Moorcroft shallow bowl, Leaf &amp; Fruit pattern, flambé glaze, c.1928-34" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+          <h3 class="card__title">Moorcroft bowl, Leaf &amp; Fruit, flambé glaze</h3>
+          <p class="card__meta">c.1928–34 · Large shallow form</p>
+          <p class="card__price">Ask about this piece</p>
+          <div class="card__foot"><span class="link-under">View piece</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     09 · SPLIT HERO — the house
+     ========================================================================== -->
+<section data-ds-section="09" data-ds-name="Split Hero" class="scheme-char">
+  <div class="split">
+    <div class="split__media">
+      <div class="plate">
+        <div class="plate__art" style="--plate-bg:
+          radial-gradient(60% 60% at 32% 30%,rgba(140,168,240,.5),transparent 62%),
+          linear-gradient(150deg,#241d17,#24325f 55%,#141210)">
+          <svg viewBox="0 0 200 200" style="opacity:.9"><use href="#i-brooch"/></svg>
+        <img class="plate__img" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2024/Antique_Vintage_Glass_Dresser_Display.jpg" alt="Antique glass on a dresser display" loading="lazy" decoding="async"></div>
+        <div class="plate__glint"></div>
+      </div>
+    </div>
+    <div class="split__body">
+      <p class="eyebrow" data-reveal>The house</p>
+      <h2 class="display" data-reveal style="--i:1">Forty-eight years of knowing <em>what a thing really is</em></h2>
+      <p class="lede" data-reveal style="--i:2">Cynthia Findlay opened in Toronto in 1978 and has been buying, restoring and placing antique jewellery, sterling silver, art glass and decorative arts ever since. Everything is examined in-house before it is offered — dated, described honestly, and priced on what it is rather than what it resembles. Voted best antique and jewellery store in the Toronto Star Readers’ Choice Awards.</p>
+      <div class="stats">
+        <div data-reveal style="--i:3"><strong>1978</strong><span>Est. in Toronto</span></div>
+        <div data-reveal style="--i:4"><strong>48</strong><span>Years trading</span></div>
+        <div data-reveal style="--i:5"><strong>1 of 1</strong><span>Every piece</span></div>
+      </div>
+      <div data-reveal style="--i:6">
+        <a class="btn btn--ghost" href="#stories"><span class="btn__label"><span>Read our story</span><span aria-hidden="true">Read our story</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     10 · RECENTLY ACQUIRED — snap carousel
+     ========================================================================== -->
+<section data-ds-section="10" data-ds-name="Recently Acquired" class="scheme-shell">
+  <div class="container section-y">
+    <div class="rec__head">
+      <div data-reveal>
+        <p class="eyebrow">Straight off the bench</p>
+        <h2 class="display">Recently acquired</h2>
+      </div>
+      <div class="rec__nav" data-reveal style="--i:1">
+        <button class="circle-btn" type="button" data-rec-prev aria-label="Previous"><svg width="20" height="20"><use href="#i-arrow-l"/></svg></button>
+        <button class="circle-btn" type="button" data-rec-next aria-label="Next"><svg width="20" height="20"><use href="#i-arrow-r"/></svg></button>
+      </div>
+    </div>
+    <div class="rec__rail" data-rec-rail>
+      <a class="rec__item js-card" href="#collections" data-reveal>
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_Citrine_and_Seed_Pearl_Ring_in_Yellow_Gold-cfa2603287-79617-1.800.jpg" alt="Vintage 7.04ct citrine and seed pearl ring in 10kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3 class="card__title">Vintage 7.04ct citrine &amp; seed pearl halo ring</h3>
+        <p class="card__meta">10kt yellow gold</p>
+        <p class="card__price">$2,500 CAD</p>
+      </a>
+      <a class="rec__item js-card" href="#collections" data-reveal style="--i:1">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-necklace"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Vintage_.44ct_Sapphire_and_Diamond_Pendant_in_14kt_Yellow_and_White_Gold-cfa2603224-70309-1.800.jpg" alt="Vintage .44ct sapphire and diamond pendant" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3 class="card__title">Vintage .44ct sapphire &amp; diamond geometric pendant</h3>
+        <p class="card__meta">14kt yellow and white gold</p>
+        <p class="card__price">$3,800 CAD</p>
+      </a>
+      <a class="rec__item js-card" href="#collections" data-reveal style="--i:2">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-earring"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Retro_1.54ct_Synthetic_Ruby_and_Diamond_Portuguese_Earrings_in_18kt_Rose_Gold-cfa260419-69827-1.800.jpg" alt="Retro 1.54ct ruby and diamond Portuguese earrings in 18kt rose gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3 class="card__title">Retro 1.54ct ruby &amp; diamond Portuguese earrings</h3>
+        <p class="card__meta">18kt rose gold · Floral motif</p>
+        <p class="card__price">$17,000 CAD</p>
+      </a>
+      <a class="rec__item js-card" href="#collections" data-reveal style="--i:3">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-watch"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Gorham_Sterling_Silver_Ladies_Flask__Dated_1906-1.800.jpg" alt="Gorham sterling silver ladies flask, 1906" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3 class="card__title">Gorham sterling silver ladies flask</h3>
+        <p class="card__meta">Providence RI · Dated 1906</p>
+        <p class="card__price">$995 CAD</p>
+      </a>
+      <a class="rec__item js-card" href="#collections" data-reveal style="--i:4">
+        <div class="plate"><div class="plate__art" style="--plate-bg:radial-gradient(82% 82% at 32% 24%,#ffffff,#eef1f7 56%,#dbe1ed)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-brooch"/></svg><img class="plate__img plate__img--cut" src="https://www.cynthiafindlay.com/images/cache/0.01/Art_Deco_.62ct_Ruby_and_Diamond_Brooch_in_Platinum_and_18kt_Yellow_Gold-cfa260423-75425-1.800.jpg" alt="Art Deco .62ct ruby and diamond bar brooch in platinum and 18kt yellow gold" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <h3 class="card__title">Art Deco .62ct ruby &amp; diamond bar brooch</h3>
+        <p class="card__meta">Platinum and 18kt yellow gold</p>
+        <p class="card__price">$5,600 CAD</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     11 · SERVICES SPLIT
+     ========================================================================== -->
+<section data-ds-section="11" data-ds-name="Services Split" id="services" class="scheme-warm">
+  <div class="svc">
+    <div class="svc__body">
+      <p class="eyebrow" data-reveal>What we do besides selling</p>
+      <h2 class="display" data-reveal style="--i:1">Bring us the box you found in the cupboard</h2>
+      <p class="lede" data-reveal style="--i:2">Selling, insuring, dividing an estate, dressing a film set, or simply curious — we look at everything, and we tell you plainly what it is.</p>
+      <ul class="svc__list" data-reveal style="--i:3">
+        <li><span class="svc__num">01</span><div><h3>We buy jewellery &amp; antiques</h3><p>Confidential offers on estate jewellery, sterling silver, art glass and decorative arts — a single piece or the whole house.</p></div></li>
+        <li><span class="svc__num">02</span><div><h3>Repairs &amp; written appraisals</h3><p>Insurance and probate valuations prepared in-house, plus re-tipping, re-shanking, restringing and re-enamelling.</p></div></li>
+        <li><span class="svc__num">03</span><div><h3>Custom vintage-style engagement rings</h3><p>Bring us a stone, a photograph or an idea. Our workshop builds the mount — period-correct or something new.</p></div></li>
+        <li><span class="svc__num">04</span><div><h3>Prop rentals for film &amp; television</h3><p>Period-correct pieces for set decorators and stylists. Ours have appeared in <em>The Handmaid’s Tale</em>, <em>Nightmare Alley</em> and <em>Anne with an E</em>.</p></div></li>
+      </ul>
+      <div data-reveal style="--i:4">
+        <a class="btn" href="#booking"><span class="btn__label"><span>Book a valuation</span><span aria-hidden="true">Book a valuation</span></span></a>
+      </div>
+    </div>
+    <div class="svc__media">
+      <div class="plate">
+        <div class="plate__art" style="--plate-bg:
+          radial-gradient(55% 55% at 68% 34%,rgba(255,255,255,.42),transparent 60%),
+          linear-gradient(200deg,#3b3833,#7e7568 58%,#26231f)">
+          <svg viewBox="0 0 200 200" style="opacity:.92"><use href="#i-silver"/></svg>
+        <img class="plate__img" src="https://www.cynthiafindlay.com/images/source/0.0/Art_Moderne_Sterling_Silver_Tea_And_Coffee_Set_3.800__3_.jpg" alt="Art Moderne sterling silver tea and coffee set" loading="lazy" decoding="async"></div>
+        <div class="plate__glint"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     12 · STORIES / JOURNAL
+     ========================================================================== -->
+<section data-ds-section="12" data-ds-name="Stories" id="stories" class="scheme-shell">
+  <div class="container section-y">
+    <div class="st__head">
+      <p class="eyebrow" data-reveal>From the journal</p>
+      <h2 class="display" data-reveal style="--i:1">Where our pieces have turned up</h2>
+      <p class="lede" style="text-align:center" data-reveal style="--i:2">Things leave King Street West and start a second life — on a hand, in a magazine, occasionally on a film set.</p>
+    </div>
+
+    <div class="st__grid">
+      <article class="st__card js-card" data-reveal>
+        <div class="plate"><div class="plate__art" style="--plate-bg:linear-gradient(150deg,#e4e9f3,#b9c3da)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2024/Vintage_Diamond_Engagement_Ring_Bridal_Shoot_b.jpg" alt="Vintage diamond engagement ring, bridal shoot" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <p class="st__tag">In the press</p>
+        <h3>Giulia and Sam’s yellow sapphire, in Toronto Life</h3>
+        <p>They arrived without an appointment and were let in anyway. Six rings went on the table; the yellow sapphire won — and it came with a story of its own.</p>
+        <footer>Toronto Life · April 2026</footer>
+      </article>
+      <article class="st__card js-card" data-reveal style="--i:1">
+        <div class="plate"><div class="plate__art" style="--plate-bg:linear-gradient(150deg,#eaeef6,#bcc6da)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-ring"/></svg><img class="plate__img" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2026/Vintage_1.50ct_Diamond_Platinum_Engagement_Ring-cfa2503161-88925.1.jpg" alt="Vintage old European cut diamond platinum engagement ring" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <p class="st__tag">From the journal</p>
+        <h3>The first piece of jewellery on Mars</h3>
+        <p>What humanity might make, and from what, once a workshop is further away than any workshop has ever been. A note on craft, materials and distance.</p>
+        <footer>Blog CF · July 2026</footer>
+      </article>
+      <article class="st__card js-card" data-reveal style="--i:2">
+        <div class="plate"><div class="plate__art" style="--plate-bg:linear-gradient(150deg,#e3e8f1,#b5bed3)"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#i-gem"/></svg><img class="plate__img" src="https://www.cynthiafindlay.com/images/source/1aahomepage/2024/Rare_Collector_Dinner_Plates_Wall_Display_.jpg" alt="Rare collector plates arranged as a wall display" loading="lazy" decoding="async"></div><div class="plate__glint"></div></div>
+        <p class="st__tag">Behind the counter</p>
+        <h3>Dressing a set: what a period-correct prop actually costs</h3>
+        <p>Why a set decorator will drive to King Street West for one correct claret jug rather than approximate it — and what we keep on the shelf for them.</p>
+        <footer>Prop rentals · Toronto</footer>
+      </article>
+    </div>
+
+    <div class="st__more" data-reveal style="--i:3">
+      <a class="btn btn--ghost" href="#stories"><span class="btn__label"><span>All stories</span><span aria-hidden="true">All stories</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     13 · APPOINTMENT BOOKING — 3 steps
+     ========================================================================== -->
+<section data-ds-section="13" data-ds-name="Appointment Booking" id="booking" class="scheme-ink">
+  <div class="container section-y">
+    <div class="bk">
+      <aside class="bk__aside">
+        <p class="eyebrow" data-reveal>Private viewings</p>
+        <h2 class="display" data-reveal style="--i:1">Book a time in the room with the pieces</h2>
+        <p data-reveal style="--i:2">The shop is open by appointment only. Tell us whether you are coming to look, to be valued or to sell, and the right things will be on the table when you arrive.</p>
+        <ul class="bk__facts" data-reveal style="--i:3">
+          <li><svg width="18" height="18"><use href="#i-clock"/></svg><span>Tuesday to Saturday, 11:00 – 17:00, by appointment.</span></li>
+          <li><svg width="18" height="18"><use href="#i-pin"/></svg><span>284 King Street West, Toronto — beside the Princess of Wales Theatre. The front door is easy to miss.</span></li>
+          <li><svg width="18" height="18"><use href="#i-shield"/></svg><span>No obligation, no charge. Ask us about layaway.</span></li>
+        </ul>
+      </aside>
+
+      <div class="bk__panel" data-booking data-reveal style="--i:2">
+        <ol class="steps" data-bk-steps>
+          <li data-state="active"><b></b>01 Date &amp; time</li>
+          <li><b></b>02 Your details</li>
+          <li><b></b>03 Confirmed</li>
+        </ol>
+
+        <!-- STEP 1 -->
+        <div class="bk__step is-active" data-bk-step="1">
+          <span class="fieldlabel" id="lbl-date">Choose a day</span>
+          <div class="daylist" data-bk-days role="group" aria-labelledby="lbl-date"></div>
+
+          <span class="fieldlabel" id="lbl-time" style="margin-top:var(--sp-24)">Choose a time</span>
+          <div class="slots" data-bk-slots role="group" aria-labelledby="lbl-time"></div>
+
+          <p class="err" data-bk-err1 role="status"></p>
+          <div class="bk__actions">
+            <p class="bk__summary" data-bk-sum1>No time selected yet</p>
+            <button class="btn" type="button" data-bk-next="2">
+              <span class="btn__label"><span>Continue</span><span aria-hidden="true">Continue</span></span>
+              <svg width="18" height="18"><use href="#i-arrow-r"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="bk__step" data-bk-step="2">
+          <form class="formgrid" data-bk-form novalidate>
+            <div class="field"><input id="bk-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="bk-name">Full name</label></div>
+            <div class="field"><input id="bk-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="bk-email">Email address</label></div>
+            <div class="field"><input id="bk-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required><label for="bk-phone">Phone</label></div>
+            <div class="field">
+              <select id="bk-type" name="type" required>
+                <option value=""></option>
+                <option>Buying / browsing</option>
+                <option>Engagement ring</option>
+                <option>Selling a piece</option>
+                <option>Estate valuation</option>
+                <option>Repair or restoration</option>
+              </select>
+              <label for="bk-type">Reason for visit</label>
+            </div>
+            <div class="field field--full">
+              <span class="fieldlabel">What are you interested in? (optional)</span>
+              <div class="chips" data-bk-chips>
+                <button class="chip" type="button" aria-pressed="false">Rings</button>
+                <button class="chip" type="button" aria-pressed="false">Necklaces</button>
+                <button class="chip" type="button" aria-pressed="false">Earrings</button>
+                <button class="chip" type="button" aria-pressed="false">Brooches</button>
+                <button class="chip" type="button" aria-pressed="false">Watches</button>
+                <button class="chip" type="button" aria-pressed="false">Silver</button>
+                <button class="chip" type="button" aria-pressed="false">Art Deco</button>
+                <button class="chip" type="button" aria-pressed="false">Victorian</button>
+              </div>
+            </div>
+            <div class="field field--full"><textarea id="bk-notes" name="notes" placeholder=" "></textarea><label for="bk-notes">Anything we should have ready?</label></div>
+          </form>
+          <p class="err" data-bk-err2 role="status"></p>
+          <div class="bk__actions">
+            <button class="btn btn--ghost" type="button" data-bk-back="1">
+              <svg width="18" height="18"><use href="#i-arrow-l"/></svg>
+              <span class="btn__label"><span>Back</span><span aria-hidden="true">Back</span></span>
+            </button>
+            <button class="btn" type="button" data-bk-submit>
+              <span class="btn__label"><span>Confirm booking</span><span aria-hidden="true">Confirm booking</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="bk__step" data-bk-step="3">
+          <div class="success">
+            <span class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 class="display">You're booked in</h3>
+            <p class="lede" style="text-align:center">A confirmation is on its way to your inbox. If anything changes, reply to that email or call the shop — we hold the slot either way.</p>
+            <dl class="recap" data-bk-recap></dl>
+            <button class="btn btn--ghost" type="button" data-bk-reset style="margin-top:var(--sp-16)">
+              <span class="btn__label"><span>Book another visit</span><span aria-hidden="true">Book another visit</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     14 · TESTIMONIALS
+     ========================================================================== -->
+<section data-ds-section="14" data-ds-name="Testimonial Carousel" class="scheme-shell">
+  <div class="container section-y">
+    <div class="tm">
+      <div class="tm__head">
+        <div data-reveal>
+          <p class="eyebrow">In their words</p>
+          <h2 class="display">What people write to us afterwards</h2>
+        </div>
+        <div style="display:flex;gap:var(--sp-8)" data-reveal style="--i:1">
+          <button class="circle-btn" type="button" data-tm-prev aria-label="Previous testimonials"><svg width="20" height="20"><use href="#i-arrow-l"/></svg></button>
+          <button class="circle-btn" type="button" data-tm-next aria-label="Next testimonials"><svg width="20" height="20"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tm__viewport" data-reveal style="--i:2">
+        <div class="tm__track" data-tm-track>
+          <figure class="tm__card">
+            <div class="tm__stars" aria-label="5 out of 5"><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg></div>
+            <blockquote class="tm__quote">“Just thought I’d let you know that we are engaged!”</blockquote>
+            <figcaption class="tm__who"><span class="tm__avatar">EA</span><span><b>Elliot &amp; Autumn</b><span>Toronto · Engagement ring</span></span></figcaption>
+          </figure>
+          <figure class="tm__card">
+            <div class="tm__stars" aria-label="5 out of 5"><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg></div>
+            <blockquote class="tm__quote">“It’s stunning — very sparkly. Whoever cleaned it did an excellent job.”</blockquote>
+            <figcaption class="tm__who"><span class="tm__avatar">MA</span><span><b>Marilyn</b><span>Toronto · Vintage ring</span></span></figcaption>
+          </figure>
+          <figure class="tm__card">
+            <div class="tm__stars" aria-label="5 out of 5"><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg></div>
+            <blockquote class="tm__quote">“The package arrived safe and sound. Quite lovely, and they exceed expectations.”</blockquote>
+            <figcaption class="tm__who"><span class="tm__avatar">WI</span><span><b>William</b><span>Online order · Shipped</span></span></figcaption>
+          </figure>
+          <figure class="tm__card">
+            <div class="tm__stars" aria-label="5 out of 5"><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg></div>
+            <blockquote class="tm__quote">“Arrived safely. Beautiful — and I appreciated the attention that went into the packaging.”</blockquote>
+            <figcaption class="tm__who"><span class="tm__avatar">GU</span><span><b>Guenther</b><span>Birks &amp; Wedgwood</span></span></figcaption>
+          </figure>
+          <figure class="tm__card">
+            <div class="tm__stars" aria-label="5 out of 5"><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg></div>
+            <blockquote class="tm__quote">“It fits perfectly, and the condition is so good it looks new.”</blockquote>
+            <figcaption class="tm__who"><span class="tm__avatar">AL</span><span><b>Alexandra</b><span>Victorian piece · International</span></span></figcaption>
+          </figure>
+          <figure class="tm__card">
+            <div class="tm__stars" aria-label="5 out of 5"><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg><svg width="15" height="15"><use href="#i-star"/></svg></div>
+            <blockquote class="tm__quote">“Trish really likes the earrings.”</blockquote>
+            <figcaption class="tm__who"><span class="tm__avatar">DO</span><span><b>Don</b><span>Toronto · Earrings</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     15 · NEWSLETTER
+     ========================================================================== -->
+<section data-ds-section="15" data-ds-name="Newsletter Signup" class="scheme-char">
+  <div class="container section-y">
+    <div class="nl">
+      <svg class="nl__icon" viewBox="0 0 24 24" width="48" height="48" data-reveal><use href="#i-mail"/></svg>
+      <div style="display:grid;gap:var(--sp-12);justify-items:center">
+        <h2 class="display" data-reveal style="--i:1">First look at what comes in</h2>
+        <p data-reveal style="--i:2">Promotions, vintage decor and sparkling new jewellery — and the occasional invitation to see something before it goes on the site.</p>
+      </div>
+      <form class="nl__form" data-newsletter data-reveal style="--i:3">
+        <div class="nl__field">
+          <input id="nl-email" type="email" name="email" placeholder=" " required enterkeyhint="send" autocomplete="email">
+          <label for="nl-email">Your email address</label>
+        </div>
+        <button class="nl__submit" type="submit">Subscribe <svg width="18" height="18"><use href="#i-arrow-r"/></svg></button>
+      </form>
+      <p class="nl__ok" data-nl-msg role="status"></p>
+      <p class="nl__note" data-reveal style="--i:4">No more than two emails a month. Unsubscribe in one click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     16 · FOOTER
+     ========================================================================== -->
+<section data-ds-section="16" data-ds-name="Footer Sitemap" class="scheme-ink">
+  <div class="container section-y">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <span class="wordmark">Cynthia Findlay<small>Fine Jewellery &amp; Antiques · Est. 1978</small></span>
+        <p>Vintage engagement rings, estate jewellery, sterling silver, art glass and fine antiques — bought, restored and placed in Toronto since 1978.</p>
+        <ul class="ft__contact">
+          <li><svg width="18" height="18"><use href="#i-pin"/></svg><span>284 King Street West, Toronto, ON M5V 1J2</span></li>
+          <li><svg width="18" height="18"><use href="#i-phone"/></svg><a href="tel:+14162609057">416.260.9057</a> · <a href="tel:+18552609057">1.855.260.9057</a></li>
+          <li><svg width="18" height="18"><use href="#i-mail"/></svg><a href="mailto:info@cynthiafindlay.com">info@cynthiafindlay.com</a></li>
+          <li><svg width="18" height="18"><use href="#i-clock"/></svg><span>Tue – Sat · 11:00 – 17:00 · By appointment</span></li>
+        </ul>
+      </div>
+
+      <nav class="ft__cols" aria-label="Footer">
+        <div class="ft__col">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="#collections">New arrivals</a></li>
+            <li><a href="#collections">Engagement rings</a></li>
+            <li><a href="#eras">Shop by era</a></li>
+            <li><a href="#collections">Silver &amp; objects</a></li>
+            <li><a href="#collections">Art glass &amp; porcelain</a></li>
+          </ul>
+        </div>
+        <div class="ft__col">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="#services">We buy jewellery &amp; antiques</a></li>
+            <li><a href="#services">Repairs &amp; appraisals</a></li>
+            <li><a href="#services">Custom engagement rings</a></li>
+            <li><a href="#services">Prop rentals</a></li>
+            <li><a href="#booking">Book a viewing</a></li>
+          </ul>
+        </div>
+        <div class="ft__col">
+          <h3>About</h3>
+          <ul>
+            <li><a href="#stories">Our story</a></li>
+            <li><a href="#stories">Journal</a></li>
+            <li><a href="#collections">Shipping &amp; returns</a></li>
+            <li><a href="#collections">Layaway</a></li>
+            <li><a href="#booking">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <!-- mobile accordions mirroring the columns above -->
+    <div style="margin-top:var(--sp-24)">
+      <details class="ft__acc"><summary>Shop <svg width="18" height="18"><use href="#i-chev"/></svg></summary>
+        <ul class="ft__col"><li><a href="#collections">New arrivals</a></li><li><a href="#collections">Engagement rings</a></li><li><a href="#eras">Shop by era</a></li><li><a href="#collections">Silver &amp; objects</a></li><li><a href="#collections">Art glass &amp; porcelain</a></li></ul>
+      </details>
+      <details class="ft__acc"><summary>Services <svg width="18" height="18"><use href="#i-chev"/></svg></summary>
+        <ul class="ft__col"><li><a href="#services">We buy jewellery &amp; antiques</a></li><li><a href="#services">Repairs &amp; appraisals</a></li><li><a href="#services">Custom engagement rings</a></li><li><a href="#services">Prop rentals</a></li><li><a href="#booking">Book a viewing</a></li></ul>
+      </details>
+      <details class="ft__acc"><summary>About <svg width="18" height="18"><use href="#i-chev"/></svg></summary>
+        <ul class="ft__col"><li><a href="#stories">Our story</a></li><li><a href="#stories">Journal</a></li><li><a href="#collections">Shipping &amp; returns</a></li><li><a href="#collections">Layaway</a></li><li><a href="#booking">Contact</a></li></ul>
+      </details>
+    </div>
+
+    <hr class="rule" style="margin-top:var(--sp-40)">
+
+    <div class="ft__bottom">
+      <p class="ft__legal">© <span data-year>2026</span> Cynthia Findlay Fine Jewellery &amp; Antiques · <a href="#top">Privacy</a> · <a href="#top">Terms</a> · <a href="#top">Accessibility</a></p>
+      <div class="locale" data-locale>
+        <button class="locale__btn" type="button" aria-expanded="false" aria-controls="locale-pop" data-locale-btn>
+          Canada · CAD $ <svg width="16" height="16"><use href="#i-chev"/></svg>
+        </button>
+        <div class="locale__pop" id="locale-pop" role="dialog" aria-label="Country and currency" data-locale-pop>
+          <button type="button">Canada · CAD $</button>
+          <button type="button">United States · USD $</button>
+          <button type="button">United Kingdom · GBP £</button>
+          <button type="button">European Union · EUR €</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ==========================================================================
+   Per-section initialisers. Each guards on its own section being present,
+   so any beat can be lifted out without breaking the rest.
+   ========================================================================== */
+(function(){
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- shared: reveal-on-scroll (no-ops if nothing is marked) ---------- */
+  (function initReveal(){
+    var nodes = document.querySelectorAll('[data-reveal]');
+    if(!nodes.length) return;
+    if(REDUCED || !('IntersectionObserver' in window)){
+      nodes.forEach(function(n){ n.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    },{ threshold:.12, rootMargin:'0px 0px -6% 0px' });
+    nodes.forEach(function(n){ io.observe(n); });
+  })();
+
+  /* ---------- 01 · announcement ticker ---------- */
+  (function initAnnouncement(){
+    var sec = document.querySelector('[data-ds-section="01"]');
+    if(!sec) return;
+    var car = sec.querySelector('[data-ann-carousel]');
+    if(!car) return;
+    var items = Array.prototype.slice.call(car.querySelectorAll('.ann__item'));
+    var i = 0, timer = null;
+    var delay = (parseFloat(car.getAttribute('data-autoplay')) || 4) * 1000;
+
+    function publishHeight(){
+      document.documentElement.style.setProperty('--announcement-height', sec.offsetHeight + 'px');
+    }
+    function show(n){
+      items[i].classList.remove('is-selected');
+      i = (n + items.length) % items.length;
+      items[i].classList.add('is-selected');
+    }
+    function start(){ if(REDUCED || items.length < 2) return; timer = setInterval(function(){ show(i+1); }, delay); }
+    function stop(){ if(timer) clearInterval(timer); timer = null; }
+
+    publishHeight();
+    if(window.ResizeObserver) new ResizeObserver(publishHeight).observe(sec);
+    window.addEventListener('resize', publishHeight);
+
+    car.setAttribute('tabindex','0');
+    car.addEventListener('mouseenter', stop);
+    car.addEventListener('mouseleave', start);
+    car.addEventListener('focusin', stop);
+    car.addEventListener('focusout', start);
+
+    /* swipe to advance */
+    var x0 = null;
+    car.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    car.addEventListener('touchend', function(e){
+      if(x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if(Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    start();
+  })();
+
+  /* ---------- 02 · header: measure, hide-on-scroll, mega menu, mobile nav ---------- */
+  (function initHeader(){
+    var sec = document.querySelector('[data-ds-section="02"]');
+    if(!sec) return;
+
+    function publishHeight(){
+      document.documentElement.style.setProperty('--header-height', sec.offsetHeight + 'px');
+    }
+    publishHeight();
+    if(window.ResizeObserver) new ResizeObserver(publishHeight).observe(sec);
+
+    /* directional show/hide */
+    var last = window.scrollY, ticking = false;
+    window.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        var mega = sec.querySelector('[data-mega-panel]');
+        var megaOpen = mega && mega.classList.contains('is-open');
+        if(y > last && y > 240 && !megaOpen) sec.classList.add('is-hidden');
+        else sec.classList.remove('is-hidden');
+        last = y;
+        ticking = false;
+      });
+    }, {passive:true});
+
+    /* mega menu — hover intent + keyboard */
+    var trigger = sec.querySelector('[data-mega-trigger]');
+    var panel = sec.querySelector('[data-mega-panel]');
+    if(trigger && panel){
+      var closeT = null;
+      function open(){ clearTimeout(closeT); panel.classList.add('is-open'); trigger.setAttribute('aria-expanded','true'); }
+      function close(){ panel.classList.remove('is-open'); trigger.setAttribute('aria-expanded','false'); }
+      function lazyClose(){ closeT = setTimeout(close, 160); }
+      trigger.addEventListener('mouseenter', open);
+      trigger.addEventListener('focus', open);
+      trigger.addEventListener('click', function(){
+        panel.classList.contains('is-open') ? close() : open();
+      });
+      trigger.addEventListener('mouseleave', lazyClose);
+      panel.addEventListener('mouseenter', open);
+      panel.addEventListener('mouseleave', lazyClose);
+      sec.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ close(); trigger.focus(); } });
+      document.addEventListener('click', function(e){ if(!sec.contains(e.target)) close(); });
+    }
+
+    /* mobile drawer */
+    var nav = sec.querySelector('[data-mobile-nav]');
+    var openBtn = sec.querySelector('[data-menu-open]');
+    var closeBtn = sec.querySelector('[data-menu-close]');
+    if(nav && openBtn){
+      openBtn.addEventListener('click', function(){ nav.classList.add('is-open'); document.body.style.overflow='hidden'; });
+      function shut(){ nav.classList.remove('is-open'); document.body.style.overflow=''; }
+      if(closeBtn) closeBtn.addEventListener('click', shut);
+      nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', shut); });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') shut(); });
+    }
+  })();
+
+  /* ---------- 03 · hero slideshow ---------- */
+  (function initHero(){
+    var hero = document.querySelector('[data-ds-section="03"] [data-hero]');
+    if(!hero) return;
+    var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero__slide'));
+    var dots = hero.querySelector('[data-hero-dots]');
+    var i = 0, timer = null;
+    var delay = (parseFloat(hero.getAttribute('data-autoplay')) || 6) * 1000;
+
+    slides.forEach(function(s, n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role','tab');
+      b.setAttribute('aria-label','Slide ' + (n+1));
+      b.setAttribute('aria-current', n === 0 ? 'true' : 'false');
+      b.addEventListener('click', function(){ go(n); restart(); });
+      dots.appendChild(b);
+    });
+
+    function go(n){
+      slides[i].classList.remove('is-selected');
+      dots.children[i].setAttribute('aria-current','false');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-selected');
+      dots.children[i].setAttribute('aria-current','true');
+    }
+    function start(){ if(REDUCED || slides.length < 2) return; timer = setInterval(function(){ go(i+1); }, delay); }
+    function stop(){ if(timer) clearInterval(timer); timer = null; }
+    function restart(){ stop(); start(); }
+
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+    var x0 = null;
+    hero.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    hero.addEventListener('touchend', function(e){
+      if(x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if(Math.abs(dx) > 45){ go(i + (dx < 0 ? 1 : -1)); restart(); }
+      x0 = null;
+    });
+    start();
+  })();
+
+  /* ---------- 04 · marquee (pause when offscreen) ---------- */
+  (function initMarquee(){
+    var track = document.querySelector('[data-ds-section="04"] [data-mq]');
+    if(!track || REDUCED || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ track.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; });
+    },{threshold:0}).observe(track);
+  })();
+
+  /* ---------- 06 + 07 · drag-scroll rails ---------- */
+  (function initDragRails(){
+    var rails = document.querySelectorAll('[data-ds-section="06"] [data-drag-rail], [data-ds-section="07"] [data-drag-rail]');
+    if(!rails.length) return;
+    rails.forEach(function(rail){
+      var down = false, startX = 0, startLeft = 0, moved = 0;
+      rail.addEventListener('pointerdown', function(e){
+        if(e.pointerType === 'touch') return; /* let native inertia handle touch */
+        down = true; moved = 0;
+        startX = e.clientX; startLeft = rail.scrollLeft;
+        rail.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', function(e){
+        if(!down) return;
+        var dx = e.clientX - startX;
+        moved = Math.abs(dx);
+        rail.scrollLeft = startLeft - dx * 1.6;
+      });
+      window.addEventListener('pointerup', function(){
+        if(!down) return;
+        down = false;
+        rail.classList.remove('is-dragging');
+      });
+      /* suppress the click that ends a drag */
+      rail.addEventListener('click', function(e){ if(moved > 8){ e.preventDefault(); moved = 0; } }, true);
+    });
+
+    /* section 06 arrow buttons */
+    var sec06 = document.querySelector('[data-ds-section="06"]');
+    if(sec06){
+      var rail = sec06.querySelector('[data-drag-rail]');
+      var prev = sec06.querySelector('[data-rail-prev]');
+      var next = sec06.querySelector('[data-rail-next]');
+      function step(dir){ rail.scrollBy({left: dir * Math.max(240, rail.clientWidth * 0.6), behavior: REDUCED ? 'auto' : 'smooth'}); }
+      function sync(){
+        if(!prev || !next) return;
+        prev.disabled = rail.scrollLeft <= 2;
+        next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+      }
+      if(prev) prev.addEventListener('click', function(){ step(-1); });
+      if(next) next.addEventListener('click', function(){ step(1); });
+      rail.addEventListener('scroll', sync, {passive:true});
+      window.addEventListener('resize', sync);
+      sync();
+    }
+  })();
+
+  /* ---------- 08 · tabs ---------- */
+  (function initTabs(){
+    var sec = document.querySelector('[data-ds-section="08"]');
+    if(!sec) return;
+    var list = sec.querySelector('[data-tabs]');
+    if(!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+
+    function select(tab){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if(panel) panel.hidden = !on;
+      });
+      /* replay the reveal for freshly shown cards so nothing sits at opacity 0 */
+      var active = document.getElementById(tab.getAttribute('aria-controls'));
+      if(active) active.querySelectorAll('[data-reveal]').forEach(function(n){ n.classList.add('is-in'); });
+    }
+
+    tabs.forEach(function(t, idx){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if(!d) return;
+        e.preventDefault();
+        var n = tabs[(idx + d + tabs.length) % tabs.length];
+        n.focus(); select(n);
+      });
+    });
+  })();
+
+  /* ---------- 10 · recently-acquired snap carousel ---------- */
+  (function initRecent(){
+    var sec = document.querySelector('[data-ds-section="10"]');
+    if(!sec) return;
+    var rail = sec.querySelector('[data-rec-rail]');
+    var prev = sec.querySelector('[data-rec-prev]');
+    var next = sec.querySelector('[data-rec-next]');
+    if(!rail) return;
+    function step(dir){
+      var item = rail.querySelector('.rec__item');
+      var w = item ? item.getBoundingClientRect().width + 20 : rail.clientWidth * .8;
+      rail.scrollBy({left: dir * w, behavior: REDUCED ? 'auto' : 'smooth'});
+    }
+    function sync(){
+      if(!prev || !next) return;
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    }
+    if(prev) prev.addEventListener('click', function(){ step(-1); });
+    if(next) next.addEventListener('click', function(){ step(1); });
+    rail.addEventListener('scroll', sync, {passive:true});
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+
+  /* ---------- 13 · appointment booking, 3 steps ---------- */
+  (function initBooking(){
+    var root = document.querySelector('[data-ds-section="13"] [data-booking]');
+    if(!root) return;
+
+    var DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var SLOTS  = ['11:00','11:45','12:30','13:15','14:00','14:45','15:30','16:15'];
+    /* Availability: open Tue–Sat 11:00–17:00 by appointment. A couple of slots
+       are held back each day — swap this for the client's real booking feed. */
+    var OPEN_DAYS = [2,3,4,5,6];
+
+    var daysEl  = root.querySelector('[data-bk-days]');
+    var slotsEl = root.querySelector('[data-bk-slots]');
+    var sum1    = root.querySelector('[data-bk-sum1]');
+    var err1    = root.querySelector('[data-bk-err1]');
+    var err2    = root.querySelector('[data-bk-err2]');
+    var form    = root.querySelector('[data-bk-form]');
+    var recap   = root.querySelector('[data-bk-recap]');
+    var stepsEl = root.querySelector('[data-bk-steps]');
+    var steps   = Array.prototype.slice.call(root.querySelectorAll('[data-bk-step]'));
+
+    var state = { date:null, time:null, interests:[] };
+
+    function fmtDate(d){ return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+
+    /* build the next 21 days, skipping closed ones */
+    (function buildDays(){
+      var today = new Date();
+      var made = 0;
+      for(var offset = 1; offset <= 28 && made < 12; offset++){
+        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+        if(OPEN_DAYS.indexOf(d.getDay()) === -1) continue;
+        made++;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day';
+        btn.setAttribute('aria-pressed','false');
+        btn.setAttribute('aria-label', fmtDate(d));
+        btn.dataset.iso = d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+        btn.innerHTML = '<small>' + DAYS[d.getDay()] + '</small><strong>' + d.getDate() + '</strong><span>' + MONTHS[d.getMonth()] + '</span>';
+        (function(dd, b){
+          b.addEventListener('click', function(){
+            daysEl.querySelectorAll('.day').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+            b.setAttribute('aria-pressed','true');
+            state.date = dd;
+            state.time = null;
+            buildSlots(dd);
+            updateSummary();
+          });
+        })(d, btn);
+        daysEl.appendChild(btn);
+      }
+    })();
+
+    function buildSlots(d){
+      slotsEl.innerHTML = '';
+      SLOTS.forEach(function(t, idx){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slot';
+        b.textContent = t;
+        b.setAttribute('aria-pressed','false');
+        /* deterministic pseudo-availability stand-in — replace with the real calendar API */
+        var taken = ((d.getDate() + idx * 3) % 7) === 0;
+        if(taken){ b.disabled = true; b.setAttribute('aria-label', t + ' — unavailable'); }
+        b.addEventListener('click', function(){
+          slotsEl.querySelectorAll('.slot').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+          b.setAttribute('aria-pressed','true');
+          state.time = t;
+          updateSummary();
+        });
+        slotsEl.appendChild(b);
+      });
+    }
+
+    function updateSummary(){
+      if(state.date && state.time) sum1.innerHTML = '<b>' + fmtDate(state.date) + '</b> at <b>' + state.time + '</b>';
+      else if(state.date) sum1.innerHTML = '<b>' + fmtDate(state.date) + '</b> — pick a time';
+      else sum1.textContent = 'No time selected yet';
+      err1.textContent = '';
+    }
+
+    function goStep(n){
+      steps.forEach(function(s){ s.classList.toggle('is-active', s.getAttribute('data-bk-step') === String(n)); });
+      Array.prototype.slice.call(stepsEl.children).forEach(function(li, idx){
+        li.setAttribute('data-state', idx + 1 < n ? 'done' : (idx + 1 === n ? 'active' : ''));
+      });
+      root.scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth', block:'center'});
+    }
+
+    root.querySelector('[data-bk-next="2"]').addEventListener('click', function(){
+      if(!state.date || !state.time){ err1.textContent = 'Pick a day and a time to continue.'; return; }
+      goStep(2);
+    });
+    root.querySelector('[data-bk-back="1"]').addEventListener('click', function(){ goStep(1); });
+
+    /* interest chips */
+    root.querySelectorAll('[data-bk-chips] .chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        var on = chip.getAttribute('aria-pressed') === 'true';
+        chip.setAttribute('aria-pressed', on ? 'false' : 'true');
+        var label = chip.textContent.trim();
+        if(on) state.interests = state.interests.filter(function(x){ return x !== label; });
+        else state.interests.push(label);
+      });
+    });
+
+    /* select needs a class for the floating label, it has no :placeholder-shown */
+    var typeSel = form.querySelector('#bk-type');
+    typeSel.addEventListener('change', function(){ typeSel.classList.toggle('has-value', !!typeSel.value); });
+
+    root.querySelector('[data-bk-submit]').addEventListener('click', function(){
+      var name  = form.name.value.trim();
+      var email = form.email.value.trim();
+      var phone = form.phone.value.trim();
+      var type  = form.type.value;
+      if(!name || !email || !phone || !type){ err2.textContent = 'Name, email, phone and reason for visit are all required.'; return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err2.textContent = 'That email address does not look right.'; return; }
+      err2.textContent = '';
+
+      /* NOTE: front-end only. Wire this to the booking endpoint / calendar API. */
+      recap.innerHTML = '';
+      [
+        ['When', fmtDate(state.date) + ' · ' + state.time],
+        ['Name', name],
+        ['Email', email],
+        ['Phone', phone],
+        ['Visit', type],
+        ['Interests', state.interests.length ? state.interests.join(', ') : '—'],
+        ['Reference', 'CFA-' + String(state.date.getDate()).padStart(2,'0') + MONTHS[state.date.getMonth()].toUpperCase() + '-' + state.time.replace(':','')]
+      ].forEach(function(row){
+        var d = document.createElement('div');
+        d.innerHTML = '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>';
+        recap.appendChild(d);
+      });
+      goStep(3);
+    });
+
+    root.querySelector('[data-bk-reset]').addEventListener('click', function(){
+      state = { date:null, time:null, interests:[] };
+      form.reset();
+      typeSel.classList.remove('has-value');
+      daysEl.querySelectorAll('.day').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      slotsEl.innerHTML = '';
+      root.querySelectorAll('[data-bk-chips] .chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      updateSummary();
+      goStep(1);
+    });
+  })();
+
+  /* ---------- 14 · testimonial carousel ---------- */
+  (function initTestimonials(){
+    var sec = document.querySelector('[data-ds-section="14"]');
+    if(!sec) return;
+    var track = sec.querySelector('[data-tm-track]');
+    var prev = sec.querySelector('[data-tm-prev]');
+    var next = sec.querySelector('[data-tm-next]');
+    if(!track) return;
+    var cards = Array.prototype.slice.call(track.children);
+    var index = 0, timer = null;
+
+    function perView(){
+      var w = window.innerWidth;
+      return w <= 680 ? 1 : w <= 1000 ? 2 : 3;
+    }
+    function maxIndex(){ return Math.max(0, cards.length - perView()); }
+    function apply(){
+      index = Math.min(index, maxIndex());
+      var card = cards[0];
+      var step = card.getBoundingClientRect().width + 20;
+      track.style.transform = 'translate3d(' + (-index * step) + 'px,0,0)';
+      if(prev) prev.disabled = index <= 0;
+      if(next) next.disabled = index >= maxIndex();
+    }
+    function go(d){ index = Math.max(0, Math.min(maxIndex(), index + d)); apply(); }
+
+    if(prev) prev.addEventListener('click', function(){ go(-1); stop(); });
+    if(next) next.addEventListener('click', function(){ go(1); stop(); });
+    window.addEventListener('resize', apply);
+
+    function start(){
+      if(REDUCED) return;
+      timer = setInterval(function(){
+        index = index >= maxIndex() ? 0 : index + 1;
+        apply();
+      }, 5000);
+    }
+    function stop(){ if(timer) clearInterval(timer); timer = null; }
+    sec.addEventListener('mouseenter', stop);
+    sec.addEventListener('focusin', stop);
+    apply();
+    start();
+  })();
+
+  /* ---------- 15 · newsletter ---------- */
+  (function initNewsletter(){
+    var form = document.querySelector('[data-ds-section="15"] [data-newsletter]');
+    if(!form) return;
+    var msg = document.querySelector('[data-ds-section="15"] [data-nl-msg]');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = form.email.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ msg.textContent = 'Please enter a valid email address.'; return; }
+      /* NOTE: front-end only. Point this at the client's list provider. */
+      msg.textContent = 'Thank you — check your inbox to confirm.';
+      form.reset();
+    });
+  })();
+
+  /* ---------- 16 · footer locale popover + year ---------- */
+  (function initFooter(){
+    var sec = document.querySelector('[data-ds-section="16"]');
+    if(!sec) return;
+    var y = sec.querySelector('[data-year]');
+    if(y) y.textContent = new Date().getFullYear();
+
+    var wrap = sec.querySelector('[data-locale]');
+    if(!wrap) return;
+    var btn = wrap.querySelector('[data-locale-btn]');
+    var pop = wrap.querySelector('[data-locale-pop]');
+    function close(){ pop.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); }
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = pop.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    pop.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        btn.childNodes[0].nodeValue = b.textContent + ' ';
+        close();
+      });
+    });
+    document.addEventListener('click', function(e){ if(!wrap.contains(e.target)) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  })();
+})();
+
+</script>
+
+<script>
+/* Cache-size degradation, deliberately in its own tag: a throw anywhere in the
+   main behaviour script must not be able to take the photography down with it.
+   If a CDN cache size has not been rendered yet, step 800 -> 400 -> 175 before
+   giving up; removing the <img> exposes the engraved SVG underneath, which is a
+   designed state rather than a hole. */
+(function(){
+  var STEPS = ['.800.jpg', '.400.jpg', '.175.jpg'];
+  function degrade(im){
+    for (var i = 0; i < STEPS.length - 1; i++){
+      if (im.src.indexOf(STEPS[i]) !== -1){
+        im.src = im.src.replace(STEPS[i], STEPS[i+1]);
+        return;
+      }
+    }
+    im.remove();
+  }
+  function settle(im){
+    var art = im.parentNode;
+    if (art && art.classList && art.classList.contains('plate__art')){
+      art.classList.add('has-photo');
+    }
+  }
+  var imgs = document.querySelectorAll('.plate__img, .hero__photo');
+  for (var k = 0; k < imgs.length; k++){
+    (function(im){
+      if (im.complete && im.naturalWidth) { settle(im); }
+      im.addEventListener('load',  function(){ settle(im); });
+      im.addEventListener('error', function(){
+        var art = im.parentNode;
+        if (art && art.classList) { art.classList.remove('has-photo'); }
+        degrade(im);
+      });
+    })(imgs[k]);
+  }
+})();
+</script>
+</body>
+</html>
