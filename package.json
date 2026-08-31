@@ -1,0 +1,23 @@
+{
+  "name": "cynthia-findlay-fine-jewellery",
+  "version": "1.0.0",
+  "description": "Cynthia Findlay Fine Jewellery & Antiques website - Toronto, since 1978",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PratikOjha/cynthia-findlay-fine-jewellery.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/PratikOjha/cynthia-findlay-fine-jewellery/issues"
+  },
+  "homepage": "https://github.com/PratikOjha/cynthia-findlay-fine-jewellery#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
